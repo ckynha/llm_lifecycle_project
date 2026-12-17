@@ -1,0 +1,22 @@
+{
+  "clean_clone": null,
+  "hosted_ci": {
+    "configured": true,
+    "reason": "New local repository has no GitHub remote yet",
+    "run_confirmed": false
+  },
+  "local_stage9": {
+    "exit_code": 0,
+    "fixture_fail_correct": 0,
+    "fixture_pass_correct": 14,
+    "fixture_publish_blocked": true,
+    "tests_passed": 18
+  },
+  "real_saved_reports_verified": {
+    "historical_source_hashes_verified": true,
+    "v1": "FAIL",
+    "v2": "PASS",
+    "v3": "PASS"
+  },
+  "workflow": ".github/workflows/ci.yml"
+}

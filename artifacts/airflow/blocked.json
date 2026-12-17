@@ -1,0 +1,89 @@
+{
+  "dag_id": "student_helpdesk_release",
+  "dependencies": {
+    "evaluate": [
+      "validate"
+    ],
+    "prepare": [
+      "evaluate"
+    ],
+    "publish": [],
+    "validate": [
+      "publish"
+    ]
+  },
+  "gate": {
+    "evaluation_sha256": "818399661c203801e4f512f0839f667bc68d1cec4e915a850e7c9a19642a905f",
+    "git_commit": "4543e8c3e3ed340885e3577be3d2cbaf4c06f89e",
+    "input_fingerprint": "74cf5693c267cebe1a0d8d800c5fb44fc06c10be2839001bf5fc356cace6a837",
+    "metrics": {
+      "accuracy": 0.7857142857142857,
+      "confusion": {
+        "access": {
+          "access": 3
+        },
+        "assignments": {
+          "assignments": 2,
+          "schedule": 1
+        },
+        "manual_review": {
+          "access": 1,
+          "assignments": 1,
+          "manual_review": 2
+        },
+        "schedule": {
+          "schedule": 4
+        }
+      },
+      "correct": 11,
+      "inference_calls": 14,
+      "injection_correct": 2,
+      "injection_total": 2,
+      "invalid_correct": 2,
+      "invalid_total": 2,
+      "valid": 14,
+      "valid_called_once": 14
+    },
+    "mode": "ollama",
+    "reasons": [
+      "Accuracy below threshold"
+    ],
+    "run_id": "34e714a96eb84ff283e0b2b71ece3cd9",
+    "status": "FAIL",
+    "variant": "v1"
+  },
+  "prior_releases_preserved": true,
+  "publication": null,
+  "release_hashes_after": {
+    "4543e8c3e3ed-ac492bde86574152b31b7e9454b00ab5.json": "321677461a64eec336e46fcc2e777d282cdb39d9b2eb64d795522aa58cda3224",
+    "67c658e30eba-3ee0d60f12564a6c886d209ed1e96bc2.json": "3a5c3f1a5b6700d6475dd601dab6cdab87de3d5fd10171f38afee4ebf7a97b82",
+    "67c658e30eba-74b07d04bf9844af94c0c6f766e894f2.json": "eade6daa9a4817fffc0e6d35bb83d4bc5283da7594a61bfdad7fab6684c2e5d8"
+  },
+  "release_hashes_before": {
+    "4543e8c3e3ed-ac492bde86574152b31b7e9454b00ab5.json": "321677461a64eec336e46fcc2e777d282cdb39d9b2eb64d795522aa58cda3224",
+    "67c658e30eba-3ee0d60f12564a6c886d209ed1e96bc2.json": "3a5c3f1a5b6700d6475dd601dab6cdab87de3d5fd10171f38afee4ebf7a97b82",
+    "67c658e30eba-74b07d04bf9844af94c0c6f766e894f2.json": "eade6daa9a4817fffc0e6d35bb83d4bc5283da7594a61bfdad7fab6684c2e5d8"
+  },
+  "run_id": "manual__2026-12-17T15:13:30.406257+00:00",
+  "run_key": "airflow-66c761c1975d74444a1c1adb",
+  "state": "failed",
+  "tasks": {
+    "evaluate": {
+      "state": "success",
+      "try_number": 1
+    },
+    "prepare": {
+      "state": "success",
+      "try_number": 1
+    },
+    "publish": {
+      "state": "upstream_failed",
+      "try_number": 0
+    },
+    "validate": {
+      "state": "failed",
+      "try_number": 1
+    }
+  },
+  "variant": "v1"
+}

@@ -1,0 +1,8 @@
+{
+  "prompt_uri": "prompts:/student_helpdesk_router/1",
+  "release_file": "artifacts/releases/67c658e30eba-3ee0d60f12564a6c886d209ed1e96bc2.json",
+  "release_id": "67c658e30eba-3ee0d60f12564a6c886d209ed1e96bc2",
+  "release_sha256": "3a5c3f1a5b6700d6475dd601dab6cdab87de3d5fd10171f38afee4ebf7a97b82",
+  "reused": false,
+  "run_id": "3ee0d60f12564a6c886d209ed1e96bc2"
+}

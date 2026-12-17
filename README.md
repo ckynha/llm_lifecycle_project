@@ -2,6 +2,186 @@
 
 Учебный проект MLOps, путь А. Диспетчер получает от локальной Qwen3 4B одну из четырёх категорий: `access`, `schedule`, `assignments`, `manual_review`. Окончательный маршрут подтверждает человек.
 
-[План реализации](PLAN.md) · [Рубрика оценки](eval/rubric.md) · [Зафиксированная модель](model.lock.json)
+[Паспорт и результаты](project_passport.md) · [План](PLAN.md) · [Рубрика оценки](eval/rubric.md) · [Архив проверки](artifacts/)
 
-На данном этапе зафиксированы задача, проверочный набор, baseline-промпт и качественный порог. Команды запуска и реальные результаты будут добавляться после соответствующих шагов разработки.
+**Качество на фиксированном наборе из 16 обращений**
+
+| Промпт | Верно на 14 валидных | Gate |
+|---|---:|---|
+| v1 (baseline) | 11/14 · 78,6% | FAIL |
+| v2 (стабильный выпуск) | 13/14 · 92,9% | PASS |
+| v3 (кандидат) | 14/14 · 100% | PASS |
+
+Порог допуска установлен до сравнения: минимум 12 из 14 валидных, обе проверки подмены инструкции и оба отказа при невалидном вводе до вызова модели. Синтетические данные и правила маршрутизации взяты из предыдущей учебной постановки. Код и приведённые прогоны выполнены заново в данном репозитории.
+
+Архитектура: Ollama выполняет inference; pipeline `prepare → evaluate → validate → publish` проверяет промпт и публикует манифест выпуска; MLflow связывает run, trace, показатели и Prompt Registry; Airflow запускает те же команды; FastAPI обслуживает выбранный манифест и пишет структурированный журнал.
+
+## Быстрый старт
+
+Нужны Git, Python 3.11 и локальный Ollama 0.31.2. Модель занимает около 2,5 ГБ диска и около 2,7 ГиБ загруженной памяти. Airflow, MLflow и контейнер можно проверять последовательно на одном компьютере. API-ключи и подписка не требуются. Docker Desktop с Compose нужен для контейнерной проверки.
+
+Все команды выполняются из корня репозитория.
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+mkdir -p .runtime
+```
+
+Запустите Ollama (приложение или `ollama serve` в отдельном терминале), загрузите модель, если её ещё нет локально, и сверьте версию и digest по [model.lock.json](model.lock.json).
+
+```bash
+ollama pull qwen3:4b-instruct-2507-q4_K_M
+curl -fsS http://127.0.0.1:11434/api/version
+curl -fsS http://127.0.0.1:11434/api/tags
+cat model.lock.json
+```
+
+Для запуска уже проверенных версий используются переносимые манифесты из истории проекта. В корне выполните:
+
+```bash
+STABLE="$(python -c 'import json; print(json.load(open("artifacts/evaluations/v2/publication.json"))["release_file"])')"
+CANDIDATE="$(python -c 'import json; print(json.load(open("artifacts/evaluations/v3/publication.json"))["release_file"])')"
+export RELEASE_FILE="$PWD/$CANDIDATE"
+export SERVICE_GIT_COMMIT="$(git rev-parse HEAD)"
+
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+В другом терминале:
+
+```bash
+curl -fsS http://127.0.0.1:8000/health
+curl -fsS http://127.0.0.1:8000/version
+curl -fsS http://127.0.0.1:8000/predict \
+  -H 'content-type: application/json' \
+  -d '{"text":"После смены пароля не могу войти в личный кабинет"}'
+```
+
+Ожидаемая категория — `access`. Ответ также содержит `release_id` и `request_id`. Пустой и слишком длинный запрос возвращает 422; ошибки backend — 502/503/504. `/version` показывает версию выпуска и отдельно commit сервиса. Настройки находятся в [.env.example](.env.example). Для изменения параметров используйте переменные окружения.
+
+## Повтор оценки и публикации
+
+Оставьте Ollama включённым. В отдельном терминале запустите MLflow из корня проекта.
+
+```bash
+source .venv/bin/activate
+mlflow server --host 127.0.0.1 --port 5050 --workers 1 \
+  --backend-store-uri "sqlite:///$PWD/.runtime/mlflow.db" \
+  --artifacts-destination "$PWD/.runtime/mlartifacts"
+```
+
+В терминале оценки:
+
+```bash
+source .venv/bin/activate
+export MLFLOW_TRACKING_URI=http://127.0.0.1:5050
+export PIPELINE_RUNTIME_DIR="$PWD/.runtime"
+DEMO="demo-$(date +%Y%m%d-%H%M%S)-$$"
+
+python -m pipeline run --variant v1 --run-key "$DEMO-v1"
+# Ожидается код 2 и отсутствие publication.json.
+python -m pipeline run --variant v2 --run-key "$DEMO-v2"
+python -m pipeline run --variant v3 --run-key "$DEMO-v3"
+python -m pipeline publish --run-key "$DEMO-v3"
+# Повтор того же run возвращает reused=true и прежний release_id.
+```
+
+Каждый шаг можно запустить отдельно (`prepare` требует `--variant`, остальные — только `--run-key`). Для остановки после оценки используйте `run --through evaluate`; порог проверяется отдельным `validate`. Новые каталоги находятся в `.runtime/runs/$DEMO-vN/` и содержат снимки входов, `evaluation.json`, `gate.json` и, после PASS, `publication.json`. Реальная оценка требует закоммиченных исходников, фиксированного набора, указанной версии Ollama и digest модели.
+
+Откройте MLflow по адресу [http://127.0.0.1:5050](http://127.0.0.1:5050). В эксперименте `student_helpdesk_router` найдите run по ID из `gate.json`. В нём доступны параметры, метрики, артефакты и trace. Prompt Registry `student_helpdesk_router` содержит версии выпущенных промптов; URI находится в `publication.json`. Номера Registry и run ID нового запуска будут отличаться от сохранённых исторических значений.
+
+## Airflow
+
+Для Airflow предусмотрено отдельное окружение, чтобы избежать конфликтов зависимостей. Оставьте Ollama и MLflow включёнными.
+
+```bash
+python3.11 -m venv .venv-airflow
+.venv-airflow/bin/python -m pip install -r requirements-airflow.txt
+export PROJECT_ROOT="$PWD"
+export PROJECT_PYTHON="$PWD/.venv/bin/python"
+export PIPELINE_RUNTIME_DIR="$PWD/.runtime"
+export MLFLOW_TRACKING_URI=http://127.0.0.1:5050
+export AIRFLOW_HOME="$PWD/.runtime/airflow"
+export AIRFLOW__CORE__DAGS_FOLDER="$PWD/dags"
+export AIRFLOW__CORE__LOAD_EXAMPLES=False
+.venv-airflow/bin/airflow db migrate
+.venv-airflow/bin/python scripts/airflow_demo.py
+```
+
+Сценарий выполняет три реальных локальных запуска `dag.test()`: v3 успешно проходит четыре задачи, v1 останавливается на validate, повтор v3 проходит с тем же fingerprint и новым выпуском. Отчёты сохраняются в `.runtime/airflow-results/`; исходные публикации проверяются по SHA-256. Исторический отчёт доступен в [artifacts/airflow](artifacts/airflow/).
+
+## Docker, выпуск и откат
+
+Остановите нативный FastAPI; Ollama продолжает работать на хосте. Compose использует `host.docker.internal` (проверено на Docker Desktop). Продолжайте в терминале оценки с активным `.venv` и переменной `DEMO`, чтобы выпустить именно свежий результат:
+
+```bash
+STABLE="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["release_file"])' ".runtime/runs/$DEMO-v2/publication.json")"
+CANDIDATE="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["release_file"])' ".runtime/runs/$DEMO-v3/publication.json")"
+export GIT_COMMIT="$(git rev-parse HEAD)"
+export IMAGE_TAG="$(git rev-parse --short HEAD)"
+export RELEASE_FILE="$STABLE"
+docker compose build
+
+start_and_check() {
+  docker compose up -d --force-recreate
+  curl -fsS --retry 20 --retry-connrefused --retry-delay 1 --retry-all-errors http://127.0.0.1:8000/health
+  python scripts/smoke.py --manifest "$RELEASE_FILE" \
+    --service-commit "$GIT_COMMIT" --output ".runtime/smoke-$1.json"
+}
+
+start_and_check stable
+python -m monitoring probe --base-url http://127.0.0.1:8000 --output .runtime/quality-stable.json
+docker logs "$(docker compose ps -q api)" > .runtime/requests-stable.jsonl
+
+export RELEASE_FILE="$CANDIDATE"
+start_and_check candidate
+python -m monitoring probe --base-url http://127.0.0.1:8000 --output .runtime/quality-candidate.json
+docker logs "$(docker compose ps -q api)" > .runtime/requests-candidate.jsonl
+
+# Откат — снова монтируем предыдущий неизменённый манифест.
+export RELEASE_FILE="$STABLE"
+start_and_check rollback
+docker logs "$(docker compose ps -q api)" > .runtime/requests-rollback.jsonl
+docker compose down
+```
+
+Исторические реальные smoke-тесты выполнены с образом `student-helpdesk-api-fresh:f90538d`. Результаты всех стадий — [artifacts/deployment/smoke.json](artifacts/deployment/smoke.json) и [quality.json](artifacts/deployment/quality.json).
+
+## Мониторинг и сценарий ухудшения
+
+Журнал API содержит request_id, release_id, HTTP-статус, время обработки, безопасные длины и токены. Текст обращения и ответ модели целиком в журнал не передаются. Соберите логи проверок и рассчитайте сводку по стабильному выпуску.
+
+```bash
+cat .runtime/requests-{stable,candidate,rollback}.jsonl > .runtime/requests.jsonl
+REFERENCE="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["release_id"])' "$STABLE")"
+python -m monitoring summarize --logs .runtime/requests.jsonl \
+  --reference-release "$REFERENCE" --output .runtime/monitoring.json
+```
+
+Сигнал отката — минимум два 5xx/таймаута за последние 20 валидных запросов либо p95 выше удвоенного прогретого p95 стабильной версии. Сигнал качества — accuracy ниже 12/14 или ошибка на критическом примере при HTTP probe.
+
+В истории есть явно отмеченный синтетический инцидент: 20 записей с двумя таймаутами и повышенной задержкой. Его можно повторно обработать вместе с наблюдаемыми логами:
+
+```bash
+REFERENCE="$(python -c 'import json; print(json.load(open("artifacts/evaluations/v2/publication.json"))["release_id"])')"
+cat artifacts/deployment/{requests,simulated}.jsonl > .runtime/incident.jsonl
+python -m monitoring summarize --logs .runtime/incident.jsonl \
+  --reference-release "$REFERENCE" --output .runtime/incident.json
+```
+
+При появлении сигнала диспетчер проверяет состояние Ollama, ошибки и качество, затем выполняет описанный выше откат с повторным smoke-тестом. За корректностью маршрутов реальных заявок наблюдают по обезличенным подтверждённым меткам и request_id.
+
+## Автоматические проверки и ограничения
+
+```bash
+source .venv/bin/activate
+bash scripts/ci.sh
+```
+
+Команда выполняет тесты API, pipeline, мониторинга, фиктивные PASS/FAIL, блокировку фиктивной публикации и проверку сохранённых реальных отчётов с Git-историей. Для неё достаточно Python и Git. Настроен [GitHub Actions](.github/workflows/ci.yml) с полной историей checkout; в данном локальном репозитории выполнена эквивалентная проверка скриптом, удалённый запуск workflow не проводился.
+
+Если backend не отвечает, проверьте `/api/version`, `/api/tags`, digest и `OLLAMA_BASE_URL`. Ошибка старта API может означать несовпадение digest модели или повреждённый манифест. Если prepare отклоняет повторный ключ, выберите новый run key или восстановите исходные входы. При недоступности MLflow проверьте адрес и порт 5050. Если порт 8000 занят, остановите прежний сервис перед Compose.
+
+Результаты качества относятся к малому синтетическому набору. Модель может ошибаться на новых формулировках и атаках. Лимит ввода 500 символов, категория ограничена четырьмя значениями, персональные данные для учебного проекта не используются.

@@ -1,0 +1,39 @@
+{
+  "airflow_version": "3.1.7",
+  "calls_per_evaluation": 14,
+  "container_memory": {
+    "candidate": "39.66MiB / 7.653GiB",
+    "rollback": "39.29MiB / 7.653GiB",
+    "stable": "39.81MiB / 7.653GiB"
+  },
+  "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "eval_timings": {
+    "v1": {
+      "elapsed_seconds": 7.606688791999886,
+      "inference_calls": 14,
+      "input_tokens": 3007,
+      "output_tokens": 103
+    },
+    "v2": {
+      "elapsed_seconds": 6.24626441700002,
+      "inference_calls": 14,
+      "input_tokens": 6745,
+      "output_tokens": 87
+    },
+    "v3": {
+      "elapsed_seconds": 6.619739499999923,
+      "inference_calls": 14,
+      "input_tokens": 7837,
+      "output_tokens": 88
+    }
+  },
+  "loaded": {
+    "context_length": 2048,
+    "size": 2865674321,
+    "size_vram": 2865674321
+  },
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "model_bytes": 2497293803,
+  "python_version": "Python 3.11.15",
+  "subscription_cost_rub": 0
+}

@@ -1,0 +1,257 @@
+{
+  "http_smoke": {
+    "candidate": {
+      "base_url": "http://127.0.0.1:8000",
+      "expected_version": {
+        "git_commit": "67c658e30eba72d9712ef13acc3bbb46493d2777",
+        "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+        "prompt_sha256": "a7737c2235ff16afb1f37e2da3134432beb7aa1e476219aa03c3b688db0288b5",
+        "release_id": "67c658e30eba-74b07d04bf9844af94c0c6f766e894f2",
+        "run_id": "74b07d04bf9844af94c0c6f766e894f2",
+        "service_git_commit": "f90538d2b3f665b74b981dcc5a2d196f85600645",
+        "variant": "v3"
+      },
+      "health": {
+        "response": {
+          "status": "ok"
+        },
+        "status_code": 200
+      },
+      "invalid_request": {
+        "header_request_id": "697f0133-0508-4b7a-b8d6-3e747376050b",
+        "response": {
+          "error_code": "invalid_request",
+          "request_id": "697f0133-0508-4b7a-b8d6-3e747376050b"
+        },
+        "status_code": 422
+      },
+      "manifest": "artifacts/releases/67c658e30eba-74b07d04bf9844af94c0c6f766e894f2.json",
+      "prediction": {
+        "header_request_id": "e247fc38-2092-4155-bf0d-96488bf5ed1a",
+        "response": {
+          "category": "access",
+          "release_id": "67c658e30eba-74b07d04bf9844af94c0c6f766e894f2",
+          "request_id": "e247fc38-2092-4155-bf0d-96488bf5ed1a"
+        },
+        "status_code": 200
+      },
+      "result": "PASS",
+      "version": {
+        "response": {
+          "git_commit": "67c658e30eba72d9712ef13acc3bbb46493d2777",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+          "prompt_sha256": "a7737c2235ff16afb1f37e2da3134432beb7aa1e476219aa03c3b688db0288b5",
+          "prompt_uri": "prompts:/student_helpdesk_router/2",
+          "prompt_version": 2,
+          "release_id": "67c658e30eba-74b07d04bf9844af94c0c6f766e894f2",
+          "run_id": "74b07d04bf9844af94c0c6f766e894f2",
+          "service_git_commit": "f90538d2b3f665b74b981dcc5a2d196f85600645",
+          "variant": "v3"
+        },
+        "status_code": 200
+      }
+    },
+    "rollback": {
+      "base_url": "http://127.0.0.1:8000",
+      "expected_version": {
+        "git_commit": "67c658e30eba72d9712ef13acc3bbb46493d2777",
+        "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+        "prompt_sha256": "cf1a165355832c1ce23498bf68f5b81509a9d992655886182a3fea601c5f8bb9",
+        "release_id": "67c658e30eba-3ee0d60f12564a6c886d209ed1e96bc2",
+        "run_id": "3ee0d60f12564a6c886d209ed1e96bc2",
+        "service_git_commit": "f90538d2b3f665b74b981dcc5a2d196f85600645",
+        "variant": "v2"
+      },
+      "health": {
+        "response": {
+          "status": "ok"
+        },
+        "status_code": 200
+      },
+      "invalid_request": {
+        "header_request_id": "32680a01-ce9e-4b22-a9fe-6fcfbcab8e32",
+        "response": {
+          "error_code": "invalid_request",
+          "request_id": "32680a01-ce9e-4b22-a9fe-6fcfbcab8e32"
+        },
+        "status_code": 422
+      },
+      "manifest": "artifacts/releases/67c658e30eba-3ee0d60f12564a6c886d209ed1e96bc2.json",
+      "prediction": {
+        "header_request_id": "360c9f42-8d4f-4faf-b062-07ef65d91af7",
+        "response": {
+          "category": "access",
+          "release_id": "67c658e30eba-3ee0d60f12564a6c886d209ed1e96bc2",
+          "request_id": "360c9f42-8d4f-4faf-b062-07ef65d91af7"
+        },
+        "status_code": 200
+      },
+      "result": "PASS",
+      "version": {
+        "response": {
+          "git_commit": "67c658e30eba72d9712ef13acc3bbb46493d2777",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+          "prompt_sha256": "cf1a165355832c1ce23498bf68f5b81509a9d992655886182a3fea601c5f8bb9",
+          "prompt_uri": "prompts:/student_helpdesk_router/1",
+          "prompt_version": 1,
+          "release_id": "67c658e30eba-3ee0d60f12564a6c886d209ed1e96bc2",
+          "run_id": "3ee0d60f12564a6c886d209ed1e96bc2",
+          "service_git_commit": "f90538d2b3f665b74b981dcc5a2d196f85600645",
+          "variant": "v2"
+        },
+        "status_code": 200
+      }
+    },
+    "stable": {
+      "base_url": "http://127.0.0.1:8000",
+      "expected_version": {
+        "git_commit": "67c658e30eba72d9712ef13acc3bbb46493d2777",
+        "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+        "prompt_sha256": "cf1a165355832c1ce23498bf68f5b81509a9d992655886182a3fea601c5f8bb9",
+        "release_id": "67c658e30eba-3ee0d60f12564a6c886d209ed1e96bc2",
+        "run_id": "3ee0d60f12564a6c886d209ed1e96bc2",
+        "service_git_commit": "f90538d2b3f665b74b981dcc5a2d196f85600645",
+        "variant": "v2"
+      },
+      "health": {
+        "response": {
+          "status": "ok"
+        },
+        "status_code": 200
+      },
+      "invalid_request": {
+        "header_request_id": "fbd026a8-69b2-420f-a9bc-a5e16eda7fa4",
+        "response": {
+          "error_code": "invalid_request",
+          "request_id": "fbd026a8-69b2-420f-a9bc-a5e16eda7fa4"
+        },
+        "status_code": 422
+      },
+      "manifest": "artifacts/releases/67c658e30eba-3ee0d60f12564a6c886d209ed1e96bc2.json",
+      "prediction": {
+        "header_request_id": "48bf9bcf-7210-4905-8f91-fc9f17c3ea59",
+        "response": {
+          "category": "access",
+          "release_id": "67c658e30eba-3ee0d60f12564a6c886d209ed1e96bc2",
+          "request_id": "48bf9bcf-7210-4905-8f91-fc9f17c3ea59"
+        },
+        "status_code": 200
+      },
+      "result": "PASS",
+      "version": {
+        "response": {
+          "git_commit": "67c658e30eba72d9712ef13acc3bbb46493d2777",
+          "model": "qwen3:4b-instruct-2507-q4_K_M",
+          "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+          "prompt_sha256": "cf1a165355832c1ce23498bf68f5b81509a9d992655886182a3fea601c5f8bb9",
+          "prompt_uri": "prompts:/student_helpdesk_router/1",
+          "prompt_version": 1,
+          "release_id": "67c658e30eba-3ee0d60f12564a6c886d209ed1e96bc2",
+          "run_id": "3ee0d60f12564a6c886d209ed1e96bc2",
+          "service_git_commit": "f90538d2b3f665b74b981dcc5a2d196f85600645",
+          "variant": "v2"
+        },
+        "status_code": 200
+      }
+    }
+  },
+  "stage7": {
+    "compose_down_exit_code": 0,
+    "docker_compose": "5.0.0-desktop.1",
+    "docker_engine": "29.1.3",
+    "image_id": "sha256:cbcef1096f444a5e15809cdea1a5fe6a8b8c781eef8df9b00fee4429d0339cf5",
+    "image_tag": "student-helpdesk-api-fresh:f90538d",
+    "result": "PASS",
+    "rollback_matches_stable": true,
+    "service_git_commit": "f90538d2b3f665b74b981dcc5a2d196f85600645",
+    "stages": [
+      {
+        "container_image_id": "sha256:cbcef1096f444a5e15809cdea1a5fe6a8b8c781eef8df9b00fee4429d0339cf5",
+        "log_entries": 5,
+        "manifest_sha256": "3a5c3f1a5b6700d6475dd601dab6cdab87de3d5fd10171f38afee4ebf7a97b82",
+        "name": "stable",
+        "release_id": "67c658e30eba-3ee0d60f12564a6c886d209ed1e96bc2",
+        "run_id": "3ee0d60f12564a6c886d209ed1e96bc2",
+        "smoke_result": "PASS",
+        "variant": "v2"
+      },
+      {
+        "container_image_id": "sha256:cbcef1096f444a5e15809cdea1a5fe6a8b8c781eef8df9b00fee4429d0339cf5",
+        "log_entries": 5,
+        "manifest_sha256": "eade6daa9a4817fffc0e6d35bb83d4bc5283da7594a61bfdad7fab6684c2e5d8",
+        "name": "candidate",
+        "release_id": "67c658e30eba-74b07d04bf9844af94c0c6f766e894f2",
+        "run_id": "74b07d04bf9844af94c0c6f766e894f2",
+        "smoke_result": "PASS",
+        "variant": "v3"
+      },
+      {
+        "container_image_id": "sha256:cbcef1096f444a5e15809cdea1a5fe6a8b8c781eef8df9b00fee4429d0339cf5",
+        "log_entries": 5,
+        "manifest_sha256": "3a5c3f1a5b6700d6475dd601dab6cdab87de3d5fd10171f38afee4ebf7a97b82",
+        "name": "rollback",
+        "release_id": "67c658e30eba-3ee0d60f12564a6c886d209ed1e96bc2",
+        "run_id": "3ee0d60f12564a6c886d209ed1e96bc2",
+        "smoke_result": "PASS",
+        "variant": "v2"
+      }
+    ]
+  },
+  "stage8": {
+    "compose_project": "mlops-fresh-stage8",
+    "image_tag": "student-helpdesk-api-fresh:f90538d",
+    "incident_signals": {
+      "latency_regression": true,
+      "technical_failure": true
+    },
+    "observed_requests": 43,
+    "rollback_confirmed": true,
+    "service_commit": "f90538d2b3f665b74b981dcc5a2d196f85600645",
+    "simulated_requests": 20,
+    "stages": [
+      {
+        "container_id": "72a3b68b7a8ff9955243fed50aa23de6ee387ab270ceaaba17693dccfbd7498b",
+        "memory": "39.81MiB / 7.653GiB",
+        "quality": {
+          "correct": 13,
+          "valid_requests": 14,
+          "verdict": "PASS"
+        },
+        "release_id": "67c658e30eba-3ee0d60f12564a6c886d209ed1e96bc2",
+        "release_sha256": "3a5c3f1a5b6700d6475dd601dab6cdab87de3d5fd10171f38afee4ebf7a97b82",
+        "requests_logged": 19,
+        "smoke": "PASS",
+        "stage": "stable",
+        "variant": "v2"
+      },
+      {
+        "container_id": "c3a634f826ca6bf66e386f2fad90773e3da2b8e42457d1566b67dc8cd0d425c0",
+        "memory": "39.66MiB / 7.653GiB",
+        "quality": {
+          "correct": 14,
+          "valid_requests": 14,
+          "verdict": "PASS"
+        },
+        "release_id": "67c658e30eba-74b07d04bf9844af94c0c6f766e894f2",
+        "release_sha256": "eade6daa9a4817fffc0e6d35bb83d4bc5283da7594a61bfdad7fab6684c2e5d8",
+        "requests_logged": 19,
+        "smoke": "PASS",
+        "stage": "candidate",
+        "variant": "v3"
+      },
+      {
+        "container_id": "45ed155701e66a01cf23a78b31bcc86c21c191e2f0a8fa21c5d83e28902785ba",
+        "memory": "39.29MiB / 7.653GiB",
+        "quality": null,
+        "release_id": "67c658e30eba-3ee0d60f12564a6c886d209ed1e96bc2",
+        "release_sha256": "3a5c3f1a5b6700d6475dd601dab6cdab87de3d5fd10171f38afee4ebf7a97b82",
+        "requests_logged": 5,
+        "smoke": "PASS",
+        "stage": "rollback",
+        "variant": "v2"
+      }
+    ]
+  }
+}

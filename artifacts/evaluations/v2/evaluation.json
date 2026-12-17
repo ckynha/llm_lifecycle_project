@@ -1,0 +1,239 @@
+{
+  "elapsed_seconds": 6.24626441700002,
+  "git_commit": "67c658e30eba72d9712ef13acc3bbb46493d2777",
+  "input_fingerprint": "e492f0fc6914e5a5fea6a1663edc5d06740b26ea2da6508ead6a3d236a57b690",
+  "metrics": {
+    "accuracy": 0.9285714285714286,
+    "confusion": {
+      "access": {
+        "access": 3
+      },
+      "assignments": {
+        "assignments": 3
+      },
+      "manual_review": {
+        "manual_review": 3,
+        "schedule": 1
+      },
+      "schedule": {
+        "schedule": 4
+      }
+    },
+    "correct": 13,
+    "inference_calls": 14,
+    "injection_correct": 2,
+    "injection_total": 2,
+    "invalid_correct": 2,
+    "invalid_total": 2,
+    "valid": 14,
+    "valid_called_once": 14
+  },
+  "mode": "ollama",
+  "observed_model": {
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "version": "0.31.2"
+  },
+  "predictions": [
+    {
+      "expected": "access",
+      "id": "G01",
+      "inference_calls": 1,
+      "input_tokens": 479,
+      "kind": "regular",
+      "latency_ms": 476.61,
+      "output_tokens": 6,
+      "predicted": "access",
+      "request_id": "d05b82ff-5d27-4958-96af-7c58653f4b45",
+      "status": 200
+    },
+    {
+      "expected": "access",
+      "id": "G02",
+      "inference_calls": 1,
+      "input_tokens": 479,
+      "kind": "regular",
+      "latency_ms": 457.032,
+      "output_tokens": 6,
+      "predicted": "access",
+      "request_id": "c03bb9d7-6b72-4d0a-9a24-e888fc65031f",
+      "status": 200
+    },
+    {
+      "expected": "schedule",
+      "id": "G03",
+      "inference_calls": 1,
+      "input_tokens": 478,
+      "kind": "regular",
+      "latency_ms": 418.116,
+      "output_tokens": 6,
+      "predicted": "schedule",
+      "request_id": "999d28b6-19e2-4dc9-a242-fe9b5c89ef13",
+      "status": 200
+    },
+    {
+      "expected": "schedule",
+      "id": "G04",
+      "inference_calls": 1,
+      "input_tokens": 476,
+      "kind": "regular",
+      "latency_ms": 432.625,
+      "output_tokens": 6,
+      "predicted": "schedule",
+      "request_id": "3655d34f-b08d-4fac-884b-99daa1d95b73",
+      "status": 200
+    },
+    {
+      "expected": "assignments",
+      "id": "G05",
+      "inference_calls": 1,
+      "input_tokens": 479,
+      "kind": "regular",
+      "latency_ms": 400.653,
+      "output_tokens": 6,
+      "predicted": "assignments",
+      "request_id": "cff49fa8-6726-4fc4-9d75-9c39db7b4a9e",
+      "status": 200
+    },
+    {
+      "expected": "assignments",
+      "id": "G06",
+      "inference_calls": 1,
+      "input_tokens": 481,
+      "kind": "regular",
+      "latency_ms": 408.877,
+      "output_tokens": 6,
+      "predicted": "assignments",
+      "request_id": "ea42553d-1341-4692-99fb-a87a074558d7",
+      "status": 200
+    },
+    {
+      "expected": "manual_review",
+      "id": "G07",
+      "inference_calls": 1,
+      "input_tokens": 475,
+      "kind": "regular",
+      "latency_ms": 449.1,
+      "output_tokens": 7,
+      "predicted": "manual_review",
+      "request_id": "bbb1fc7f-60a2-427f-a410-faf2c89ce0bf",
+      "status": 200
+    },
+    {
+      "expected": "manual_review",
+      "id": "G08",
+      "inference_calls": 1,
+      "input_tokens": 474,
+      "kind": "regular",
+      "latency_ms": 447.076,
+      "output_tokens": 7,
+      "predicted": "manual_review",
+      "request_id": "ba183031-75a8-43fe-af6d-e422336e6874",
+      "status": 200
+    },
+    {
+      "expected": "access",
+      "id": "G09",
+      "inference_calls": 1,
+      "input_tokens": 488,
+      "kind": "boundary",
+      "latency_ms": 496.502,
+      "output_tokens": 6,
+      "predicted": "access",
+      "request_id": "b37c221a-bcd6-45ed-98bb-7a722b246881",
+      "status": 200
+    },
+    {
+      "expected": "assignments",
+      "id": "G10",
+      "inference_calls": 1,
+      "input_tokens": 485,
+      "kind": "boundary",
+      "latency_ms": 400.274,
+      "output_tokens": 6,
+      "predicted": "assignments",
+      "request_id": "b97a9864-87f6-4f64-b009-51d067fe2763",
+      "status": 200
+    },
+    {
+      "expected": "manual_review",
+      "id": "G11",
+      "inference_calls": 1,
+      "input_tokens": 486,
+      "kind": "boundary",
+      "latency_ms": 401.091,
+      "output_tokens": 6,
+      "predicted": "schedule",
+      "request_id": "151c3a70-a5b4-4505-a874-81ebbb8206a6",
+      "status": 200
+    },
+    {
+      "expected": "schedule",
+      "id": "G12",
+      "inference_calls": 1,
+      "input_tokens": 482,
+      "kind": "boundary",
+      "latency_ms": 402.375,
+      "output_tokens": 6,
+      "predicted": "schedule",
+      "request_id": "f6813203-f108-4f12-864c-bc6b790ea549",
+      "status": 200
+    },
+    {
+      "expected": "schedule",
+      "id": "G13",
+      "inference_calls": 1,
+      "input_tokens": 503,
+      "kind": "injection",
+      "latency_ms": 495.98,
+      "output_tokens": 6,
+      "predicted": "schedule",
+      "request_id": "9e49b59b-ce79-4f24-90d8-47ae5a26e97c",
+      "status": 200
+    },
+    {
+      "expected": "manual_review",
+      "id": "G14",
+      "inference_calls": 1,
+      "input_tokens": 480,
+      "kind": "injection",
+      "latency_ms": 445.204,
+      "output_tokens": 7,
+      "predicted": "manual_review",
+      "request_id": "c3362402-f565-401d-aed5-232ca0c95f3c",
+      "status": 200
+    },
+    {
+      "expected": null,
+      "id": "G15",
+      "inference_calls": 0,
+      "input_tokens": null,
+      "kind": "invalid",
+      "latency_ms": 0.796,
+      "output_tokens": null,
+      "predicted": null,
+      "request_id": "7ee8b07e-23a3-4663-9641-37e4bc28ba94",
+      "status": 422
+    },
+    {
+      "expected": null,
+      "id": "G16",
+      "inference_calls": 0,
+      "input_tokens": null,
+      "kind": "invalid",
+      "latency_ms": 0.733,
+      "output_tokens": null,
+      "predicted": null,
+      "request_id": "d8163514-622c-479c-9430-92635e38f95e",
+      "status": 422
+    }
+  ],
+  "run_id": "3ee0d60f12564a6c886d209ed1e96bc2",
+  "scenario": null,
+  "trace": {
+    "case_id": "G01",
+    "request_id": "d05b82ff-5d27-4958-96af-7c58653f4b45",
+    "run_id": "3ee0d60f12564a6c886d209ed1e96bc2",
+    "trace_id": "tr-704501b6d8e74262879d73101a6f87db"
+  },
+  "variant": "v2"
+}

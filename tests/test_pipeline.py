@@ -2,7 +2,8 @@ import json
 
 import pytest
 
-from pipeline.core import evaluate, prepare, run_directory, validate
+from pipeline import core
+from pipeline.core import evaluate, prepare, publish, run_directory, validate
 
 
 @pytest.mark.parametrize("scenario,status", [("pass", "PASS"), ("fail", "FAIL")])
@@ -14,6 +15,10 @@ def test_fixture_gate(tmp_path, scenario, status):
     assert report["metrics"]["inference_calls"] == 14
     assert report["metrics"]["invalid_correct"] == 2
     assert report["observed_model"] is None
+    assert report["run_id"] is report["trace"] is None
+    with pytest.raises(ValueError, match="Fixture runs cannot be published"):
+        publish(scenario, tmp_path)
+    assert not (tmp_path / "releases").exists()
     assert all(
         row["status"] == 422 and row["inference_calls"] == 0
         for row in report["predictions"] if row["kind"] == "invalid"
@@ -44,3 +49,14 @@ def test_tampered_snapshot_and_unsafe_key(tmp_path):
     (run_directory("snap", tmp_path) / "prompt.txt").write_text("changed")
     with pytest.raises(ValueError, match="Snapshot SHA-256 mismatch"):
         evaluate("snap", tmp_path)
+
+
+def test_publish_requires_pass_before_tracking(tmp_path, monkeypatch):
+    directory = run_directory("failed", tmp_path)
+    result = {"status": "FAIL"}
+    (directory / "gate.json").write_text(json.dumps(result))
+    monkeypatch.setattr(core, "verify_inputs", lambda _: {"mode": "ollama"})
+    monkeypatch.setattr(core, "validation", lambda *_: ({}, result))
+    with pytest.raises(ValueError, match="matching PASS gate"):
+        publish("failed", tmp_path)
+    assert not (tmp_path / "releases").exists()

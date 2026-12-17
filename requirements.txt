@@ -1,2 +1,4 @@
 -r requirements-api.txt
+mlflow==3.8.1
+SQLAlchemy==2.0.46
 pytest==8.4.2

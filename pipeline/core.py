@@ -7,7 +7,7 @@ import platform
 import re
 import subprocess
 import tempfile
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from datetime import datetime, timezone
 from hashlib import sha256
 from importlib.metadata import PackageNotFoundError, version
@@ -38,12 +38,13 @@ def read_json(path):
     return json.loads(path.read_bytes())
 
 
-def atomic_write(path, data):
+def atomic_write(path, data, mode=0o600):
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as handle:
         temporary = Path(handle.name)
         try:
             handle.write(data)
             handle.flush()
+            os.fchmod(handle.fileno(), mode)
             os.fsync(handle.fileno())
             handle.close()
             os.replace(temporary, path)
@@ -194,7 +195,6 @@ def evaluate(key, runtime=None):
             report = read_json(path)
             check_report(report, inputs, directory)
             return report
-        snapshot = inputs["model"]
         examples = cases(directory)
         mode = inputs["mode"]
         if mode == "ollama":
@@ -205,51 +205,73 @@ def evaluate(key, runtime=None):
             backend = OllamaBackend.from_environment()
         else:
             backend = FixtureBackend(examples, inputs["scenario"])
-        observed = None
-        start = perf_counter()
         try:
             if mode == "ollama":
-                observed = {"version": backend.version(), "digest": backend.model_digest(snapshot["model"])}
-                if observed["version"] != snapshot["ollama_version"] or (
-                    normalized_digest(observed["digest"]) != normalized_digest(snapshot["digest"])
-                ):
-                    raise ValueError("Installed Ollama version or model digest differs from lock")
-            counting = CountingBackend(backend)
-            release = {
-                "release_id": f"eval-{key}", "variant": inputs["variant"],
-                "model": snapshot["model"], "model_digest": snapshot["digest"],
-                "options": snapshot["options"], "prompt": (directory / "prompt.txt").read_text(),
-                "prompt_sha256": inputs["hashes"]["prompt.txt"],
-                "git_commit": inputs["git_commit"], "run_id": key, "prompt_uri": "",
-            }
-            predictions = []
-            with TestClient(create_app(release, counting)) as client:
-                for case in examples:
-                    before = counting.calls
-                    counting.last = None
-                    request_start = perf_counter()
-                    response = client.post("/predict", json={"text": case["text"]})
-                    prediction = counting.last
-                    predictions.append({
-                        "id": case["id"], "kind": case["kind"], "expected": case["expected_category"],
-                        "predicted": response.json().get("category"), "status": response.status_code,
-                        "inference_calls": counting.calls - before,
-                        "latency_ms": round((perf_counter() - request_start) * 1000, 3),
-                        "request_id": response.headers.get("X-Request-ID"),
-                        "input_tokens": prediction.input_tokens if prediction else None,
-                        "output_tokens": prediction.output_tokens if prediction else None,
-                    })
+                from pipeline import tracking
+
+                context = tracking.start(inputs, directory)
+            else:
+                tracking = None
+                context = nullcontext(None)
+            with context as run_id:
+                report = run_evaluation(inputs, directory, backend, examples, run_id, tracking)
+                if tracking:
+                    tracking.log_report(report, json_bytes(report))
         finally:
             if mode == "ollama":
                 backend.close()
-        report = {
-            "input_fingerprint": inputs["input_fingerprint"], "git_commit": inputs["git_commit"],
-            "variant": inputs["variant"], "mode": mode, "scenario": inputs["scenario"],
-            "observed_model": observed, "elapsed_seconds": perf_counter() - start,
-            "metrics": score(predictions), "predictions": predictions, "run_id": None, "trace": None,
-        }
         atomic_write(path, json_bytes(report))
         return report
+
+
+def run_evaluation(inputs, directory, backend, examples, run_id, tracking):
+    snapshot = inputs["model"]
+    observed = None
+    trace = None
+    start = perf_counter()
+    if tracking:
+        observed = {"version": backend.version(), "digest": backend.model_digest(snapshot["model"])}
+        if observed["version"] != snapshot["ollama_version"] or (
+            normalized_digest(observed["digest"]) != normalized_digest(snapshot["digest"])
+        ):
+            raise ValueError("Installed Ollama version or model digest differs from lock")
+    counting = CountingBackend(backend)
+    release = {
+        "release_id": f"eval-{inputs['run_key']}", "variant": inputs["variant"],
+        "model": snapshot["model"], "model_digest": snapshot["digest"],
+        "options": snapshot["options"], "prompt": (directory / "prompt.txt").read_text(),
+        "prompt_sha256": inputs["hashes"]["prompt.txt"],
+        "git_commit": inputs["git_commit"], "run_id": run_id or inputs["run_key"], "prompt_uri": "",
+    }
+    predictions = []
+    with TestClient(create_app(release, counting)) as client:
+        for case in examples:
+            trace_this = tracking and trace is None and case["kind"] != "invalid"
+            context = tracking.prediction_span() if trace_this else nullcontext(None)
+            with context as span:
+                before = counting.calls
+                counting.last = None
+                request_start = perf_counter()
+                response = client.post("/predict", json={"text": case["text"]})
+                prediction = counting.last
+                row = {
+                    "id": case["id"], "kind": case["kind"], "expected": case["expected_category"],
+                    "predicted": response.json().get("category"), "status": response.status_code,
+                    "inference_calls": counting.calls - before,
+                    "latency_ms": round((perf_counter() - request_start) * 1000, 3),
+                    "request_id": response.headers.get("X-Request-ID"),
+                    "input_tokens": prediction.input_tokens if prediction else None,
+                    "output_tokens": prediction.output_tokens if prediction else None,
+                }
+                predictions.append(row)
+                if trace_this:
+                    trace = tracking.record_prediction(span, row, run_id, inputs["input_fingerprint"])
+    return {
+        "input_fingerprint": inputs["input_fingerprint"], "git_commit": inputs["git_commit"],
+        "variant": inputs["variant"], "mode": inputs["mode"], "scenario": inputs["scenario"],
+        "observed_model": observed, "elapsed_seconds": perf_counter() - start,
+        "metrics": score(predictions), "predictions": predictions, "run_id": run_id, "trace": trace,
+    }
 
 
 def check_report(report, inputs, directory):
@@ -273,28 +295,112 @@ def check_report(report, inputs, directory):
             normalized_digest(observed["digest"]) != normalized_digest(model["digest"])
         ):
             raise ValueError("Observed model differs from lock")
-    elif report["observed_model"] is not None:
-        raise ValueError("Fixture report cannot claim model observations")
+        trace = report["trace"]
+        first = next(row for row in report["predictions"] if row["kind"] != "invalid")
+        if not report["run_id"] or not trace or not trace.get("trace_id") or (
+            trace.get("run_id") != report["run_id"] or trace.get("case_id") != first["id"]
+            or trace.get("request_id") != first["request_id"]
+        ):
+            raise ValueError("Missing or inconsistent tracked evaluation trace")
+    elif any(report[field] is not None for field in ("observed_model", "run_id", "trace")):
+        raise ValueError("Fixture report cannot claim tracked model observations")
     if report["metrics"] != score(report["predictions"]):
         raise ValueError("Evaluation metrics mismatch")
+
+
+def validation(directory, inputs):
+    evaluation_bytes = (directory / "evaluation.json").read_bytes()
+    report = json.loads(evaluation_bytes)
+    check_report(report, inputs, directory)
+    result = {
+        **gate(report["metrics"], read_json(directory / "thresholds.json")),
+        "input_fingerprint": inputs["input_fingerprint"],
+        "evaluation_sha256": digest(evaluation_bytes),
+        "run_id": report["run_id"], "variant": inputs["variant"],
+        "mode": inputs["mode"], "git_commit": inputs["git_commit"],
+    }
+    return report, result
 
 
 def validate(key, runtime=None):
     directory = run_directory(key, runtime)
     with locked(directory):
         inputs = verify_inputs(directory)
-        evaluation_bytes = (directory / "evaluation.json").read_bytes()
-        report = json.loads(evaluation_bytes)
-        check_report(report, inputs, directory)
-        result = {
-            **gate(report["metrics"], read_json(directory / "thresholds.json")),
-            "input_fingerprint": inputs["input_fingerprint"],
-            "evaluation_sha256": digest(evaluation_bytes),
-        }
+        _, result = validation(directory, inputs)
         path = directory / "gate.json"
         if path.exists():
             if read_json(path) != result:
                 raise ValueError("Stored validation differs from current evaluation")
         else:
             atomic_write(path, json_bytes(result))
+        if inputs["mode"] == "ollama":
+            from pipeline import tracking
+
+            tracking.log_gate(path, result, digest(path.read_bytes()), inputs)
         return result
+
+
+def publish(key, runtime=None):
+    directory = run_directory(key, runtime)
+    with locked(directory):
+        inputs = verify_inputs(directory)
+        if inputs["mode"] != "ollama":
+            raise ValueError("Fixture runs cannot be published")
+        report, result = validation(directory, inputs)
+        gate_path = directory / "gate.json"
+        if read_json(gate_path) != result or result["status"] != "PASS":
+            raise ValueError("Publish requires a matching PASS gate")
+        gate_sha256 = digest(gate_path.read_bytes())
+        from pipeline import tracking
+
+        client, run = tracking.approved_run(inputs, report, result, gate_sha256)
+        run_id = run.info.run_id
+        release_id = f"{inputs['git_commit'][:12]}-{run_id}"
+        releases = runtime_dir(runtime) / "releases"
+        releases.mkdir(parents=True, exist_ok=True)
+        release_file = releases / f"{release_id}.json"
+        model = inputs["model"]
+        manifest = {
+            "release_id": release_id, "variant": inputs["variant"], "model": model["model"],
+            "model_digest": model["digest"], "options": model["options"],
+            "prompt": (directory / "prompt.txt").read_text(),
+            "prompt_sha256": inputs["hashes"]["prompt.txt"], "git_commit": inputs["git_commit"],
+            "run_id": run_id, "gate": result["status"], "gate_sha256": gate_sha256,
+            "golden_sha256": inputs["hashes"]["golden.jsonl"],
+            "input_fingerprint": inputs["input_fingerprint"],
+            "evaluation_sha256": result["evaluation_sha256"], "trace": report["trace"],
+        }
+        prompt_tags = {
+            "variant": manifest["variant"], "git_commit": manifest["git_commit"],
+            "run_id": run_id, "trace_id": report["trace"]["trace_id"],
+            "prompt_sha256": manifest["prompt_sha256"],
+        }
+        published_uri = run.data.tags.get("published_prompt_uri")
+        reused = release_file.exists()
+        if reused:
+            existing = read_json(release_file)
+            uri, version = existing["prompt_uri"], existing["prompt_version"]
+            if uri != published_uri:
+                raise ValueError("Stored prompt reference differs from tracked release")
+        else:
+            uri = published_uri
+            version = int(uri.rsplit("/", 1)[-1]) if uri else None
+            if uri is None:
+                uri, version = tracking.register_prompt(manifest["prompt"], prompt_tags)
+        tracking.verify_prompt(uri, version, manifest["prompt"], prompt_tags)
+        manifest.update({"prompt_uri": uri, "prompt_version": version})
+        if reused:
+            if existing != manifest:
+                raise ValueError("Stored release manifest differs from approved release")
+        else:
+            client.set_tag(run_id, "published_prompt_uri", uri)
+            atomic_write(release_file, json_bytes(manifest), mode=0o644)
+        client.set_tag(run_id, "published_release_id", release_id)
+        client.set_trace_tag(report["trace"]["trace_id"], "published_prompt_uri", uri)
+        publication = {
+            "release_file": str(release_file), "release_id": release_id,
+            "release_sha256": digest(release_file.read_bytes()), "prompt_uri": uri,
+            "run_id": run_id, "reused": reused,
+        }
+        atomic_write(directory / "publication.json", json_bytes(publication))
+        return publication

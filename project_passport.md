@@ -54,7 +54,7 @@ FastAPI: `GET /health`, `GET /version`, `POST /predict`; версии, request_i
 
 Реальный цикл v2 → v3 → v2 проверен с health, version, predict и 422 на пустой запрос на каждом этапе. [Quality probe](artifacts/deployment/quality.json) через контейнер дал 13/14 у v2 и 14/14 у v3, обе версии получили PASS.
 
-[CI](.github/workflows/ci.yml) запускает `scripts/ci.sh` без GPU, Ollama и ключей. Локально выполнены 18 тестов, fixture PASS/FAIL и блокировка публикации fixture; [сведения о проверке](artifacts/ci/verification.json). Workflow настроен; удалённый репозиторий и hosted-run отсутствуют.
+[CI](.github/workflows/ci.yml) запускает `scripts/ci.sh` без GPU, Ollama и ключей. Из чистого локального клона коммита `1b229b471a4e` заново установлены зависимости, выполнены 18 тестов, fixture PASS/FAIL, блокировка публикации fixture, сверка исторических отчётов и исходных Git-хешей. В клоне прошли реальный HTTP smoke с сохранённым манифестом, новые оценки v1/2/3 (11/14, 13/14, 14/14), повтор публикации и проверка Compose. [Сведения о проверке](artifacts/ci/verification.json). Workflow настроен, удалённый репозиторий пока отсутствует.
 
 ## Мониторинг, откат, ресурсы и безопасность
 

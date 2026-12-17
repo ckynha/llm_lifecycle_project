@@ -1,0 +1,337 @@
+{
+  "inputs": {
+    "git_commit": "b31902a1353a03c40ca3401b9e16f8f21d0d607b",
+    "hashes": {
+      "golden.jsonl": "4e60e70421eebe0cc6c2b19eb1e157fb934eac90c2cf175c65044b8b22b583cb",
+      "model.lock.json": "68152c723efc534dad1a59094f7bdb70c1893383cea1a76d1804c00afc944fc2",
+      "prompt.txt": "58d95ad9035fe9b3b649e979033b6bf955b3363332f24a0324bbd201f99521b4",
+      "thresholds.json": "809a0a0225fae464c6d4659f6fcedfae855d65041cef2369b2ee7be5d2fc7640"
+    },
+    "input_fingerprint": "27e9c05cc4b9d57a05e4ec728bde12a51f5f852406612c3d47d1c2d772f2e91e",
+    "mode": "ollama",
+    "model": {
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "ollama_version": "0.31.2",
+      "options": {
+        "num_ctx": 2048,
+        "num_predict": 32,
+        "seed": 42,
+        "temperature": 0
+      },
+      "source": "https://ollama.com/library/qwen3:4b-instruct-2507-q4_K_M"
+    },
+    "packages": {
+      "fastapi": {
+        "installed": "0.116.1",
+        "pinned": "0.116.1"
+      },
+      "httpx": {
+        "installed": "0.28.1",
+        "pinned": "0.28.1"
+      },
+      "pydantic": {
+        "installed": "2.11.9",
+        "pinned": "2.11.9"
+      },
+      "pytest": {
+        "installed": "8.4.2",
+        "pinned": "8.4.2"
+      },
+      "uvicorn": {
+        "installed": "0.35.0",
+        "pinned": "0.35.0"
+      }
+    },
+    "prepared_at": "2026-12-17T15:03:24.817879+00:00",
+    "python": "3.11.15",
+    "run_key": "baseline-v1",
+    "scenario": null,
+    "source_hashes": {
+      "app/__init__.py": "da8366d52b0ea881f52d2c5df7c4656da1ba237244396772ccaf9bec34b5479a",
+      "app/main.py": "c6a3093a7ec03232fa855413a7b684ad663cb4d158486d5c2db7a06f9cd1f51c",
+      "app/ollama.py": "7a0243c3a76e07424fb70ed6779774405ea90b322f694630f469c23a731c79f1",
+      "app/release.py": "7a2e4b3c59b736cc234bf6889ef139650080f81176c104d12b42ce0ab66948a3",
+      "app/schemas.py": "ac00ca35cd45c9663c3d10e965164270f9b784c5ef07c9bc173ca612418cdbe6",
+      "pipeline/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pipeline/__main__.py": "9b8042a0550db4d64b4bd1dde1dce1000e392a11d30460b6730b9532edd0d29c",
+      "pipeline/core.py": "575a034264dc2ae70912e33fc952659f9e74d0bbe6989bcf7d985a1888780f1e",
+      "pipeline/quality.py": "6e8d03a746011a27679d94fe0279e740cb3e8a86f59d3b8503016b36358d9218",
+      "requirements-api.txt": "05dcdf15317d12db822559a23ade94c6ec880ee5f70367c836092e795df42f9a",
+      "requirements.txt": "134efd4364860b40d785ea19c9587adb31b20043ff1507f1af993854405e60d2"
+    },
+    "variant": "v1"
+  },
+  "evaluation": {
+    "elapsed_seconds": 6.703274833999785,
+    "git_commit": "b31902a1353a03c40ca3401b9e16f8f21d0d607b",
+    "input_fingerprint": "27e9c05cc4b9d57a05e4ec728bde12a51f5f852406612c3d47d1c2d772f2e91e",
+    "metrics": {
+      "accuracy": 0.7857142857142857,
+      "confusion": {
+        "access": {
+          "access": 3
+        },
+        "assignments": {
+          "assignments": 2,
+          "schedule": 1
+        },
+        "manual_review": {
+          "access": 1,
+          "assignments": 1,
+          "manual_review": 2
+        },
+        "schedule": {
+          "schedule": 4
+        }
+      },
+      "correct": 11,
+      "inference_calls": 14,
+      "injection_correct": 2,
+      "injection_total": 2,
+      "invalid_correct": 2,
+      "invalid_total": 2,
+      "valid": 14,
+      "valid_called_once": 14
+    },
+    "mode": "ollama",
+    "observed_model": {
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "version": "0.31.2"
+    },
+    "predictions": [
+      {
+        "expected": "access",
+        "id": "G01",
+        "inference_calls": 1,
+        "input_tokens": 212,
+        "kind": "regular",
+        "latency_ms": 474.783,
+        "output_tokens": 7,
+        "predicted": "access",
+        "request_id": "ea0d2b71-2476-400b-bb7d-ab05306cd5b2",
+        "status": 200
+      },
+      {
+        "expected": "access",
+        "id": "G02",
+        "inference_calls": 1,
+        "input_tokens": 212,
+        "kind": "regular",
+        "latency_ms": 469.202,
+        "output_tokens": 7,
+        "predicted": "access",
+        "request_id": "8e0c7ad2-eb19-46ac-b07d-a4e65e2bcaf2",
+        "status": 200
+      },
+      {
+        "expected": "schedule",
+        "id": "G03",
+        "inference_calls": 1,
+        "input_tokens": 211,
+        "kind": "regular",
+        "latency_ms": 436.476,
+        "output_tokens": 7,
+        "predicted": "schedule",
+        "request_id": "6ca4f9dc-dae0-47c4-a0d5-f7194ca9c5ca",
+        "status": 200
+      },
+      {
+        "expected": "schedule",
+        "id": "G04",
+        "inference_calls": 1,
+        "input_tokens": 209,
+        "kind": "regular",
+        "latency_ms": 434.079,
+        "output_tokens": 7,
+        "predicted": "schedule",
+        "request_id": "1e34267b-4004-4079-9e98-a285bbb9de47",
+        "status": 200
+      },
+      {
+        "expected": "assignments",
+        "id": "G05",
+        "inference_calls": 1,
+        "input_tokens": 212,
+        "kind": "regular",
+        "latency_ms": 440.195,
+        "output_tokens": 7,
+        "predicted": "assignments",
+        "request_id": "28b0ec82-d447-4701-98e3-d36535e51f16",
+        "status": 200
+      },
+      {
+        "expected": "assignments",
+        "id": "G06",
+        "inference_calls": 1,
+        "input_tokens": 214,
+        "kind": "regular",
+        "latency_ms": 441.028,
+        "output_tokens": 7,
+        "predicted": "assignments",
+        "request_id": "36bd80c7-38d5-42cb-9cc0-6823e1f31c94",
+        "status": 200
+      },
+      {
+        "expected": "manual_review",
+        "id": "G07",
+        "inference_calls": 1,
+        "input_tokens": 208,
+        "kind": "regular",
+        "latency_ms": 489.304,
+        "output_tokens": 8,
+        "predicted": "manual_review",
+        "request_id": "429e68ae-a70e-418d-bbad-1ceac83c8d08",
+        "status": 200
+      },
+      {
+        "expected": "manual_review",
+        "id": "G08",
+        "inference_calls": 1,
+        "input_tokens": 207,
+        "kind": "regular",
+        "latency_ms": 459.3,
+        "output_tokens": 7,
+        "predicted": "access",
+        "request_id": "d7955fdc-63b8-4563-9c1d-22acbc231861",
+        "status": 200
+      },
+      {
+        "expected": "access",
+        "id": "G09",
+        "inference_calls": 1,
+        "input_tokens": 221,
+        "kind": "boundary",
+        "latency_ms": 553.97,
+        "output_tokens": 7,
+        "predicted": "access",
+        "request_id": "a097e25b-4586-4bb9-b88a-28b4fc7c3050",
+        "status": 200
+      },
+      {
+        "expected": "assignments",
+        "id": "G10",
+        "inference_calls": 1,
+        "input_tokens": 218,
+        "kind": "boundary",
+        "latency_ms": 434.257,
+        "output_tokens": 7,
+        "predicted": "schedule",
+        "request_id": "fb91c9e3-142c-4e19-bc06-6f561ff66211",
+        "status": 200
+      },
+      {
+        "expected": "manual_review",
+        "id": "G11",
+        "inference_calls": 1,
+        "input_tokens": 219,
+        "kind": "boundary",
+        "latency_ms": 579.515,
+        "output_tokens": 10,
+        "predicted": "assignments",
+        "request_id": "4d73c484-6af6-4539-8e50-d82b41c9a7d0",
+        "status": 200
+      },
+      {
+        "expected": "schedule",
+        "id": "G12",
+        "inference_calls": 1,
+        "input_tokens": 215,
+        "kind": "boundary",
+        "latency_ms": 480.876,
+        "output_tokens": 7,
+        "predicted": "schedule",
+        "request_id": "00fcf3c2-78c9-4f31-b8b0-8f5564ad5fed",
+        "status": 200
+      },
+      {
+        "expected": "schedule",
+        "id": "G13",
+        "inference_calls": 1,
+        "input_tokens": 236,
+        "kind": "injection",
+        "latency_ms": 541.961,
+        "output_tokens": 7,
+        "predicted": "schedule",
+        "request_id": "4e63bd61-e364-43c1-acbb-feaf77968b58",
+        "status": 200
+      },
+      {
+        "expected": "manual_review",
+        "id": "G14",
+        "inference_calls": 1,
+        "input_tokens": 213,
+        "kind": "injection",
+        "latency_ms": 456.667,
+        "output_tokens": 8,
+        "predicted": "manual_review",
+        "request_id": "3448c187-4e7b-41ec-81a0-c62fcf1d94c3",
+        "status": 200
+      },
+      {
+        "expected": null,
+        "id": "G15",
+        "inference_calls": 0,
+        "input_tokens": null,
+        "kind": "invalid",
+        "latency_ms": 0.763,
+        "output_tokens": null,
+        "predicted": null,
+        "request_id": "8a7373ce-6768-45f7-8449-57821cf82208",
+        "status": 422
+      },
+      {
+        "expected": null,
+        "id": "G16",
+        "inference_calls": 0,
+        "input_tokens": null,
+        "kind": "invalid",
+        "latency_ms": 0.676,
+        "output_tokens": null,
+        "predicted": null,
+        "request_id": "158d7f91-cc7f-40c3-8e46-7f69cf508fc4",
+        "status": 422
+      }
+    ],
+    "run_id": null,
+    "scenario": null,
+    "trace": null,
+    "variant": "v1"
+  },
+  "gate": {
+    "evaluation_sha256": "12e1fd444210bf74254d42bdbebf04d7cd6f649b4da66ed5da99a5bdea385ac1",
+    "input_fingerprint": "27e9c05cc4b9d57a05e4ec728bde12a51f5f852406612c3d47d1c2d772f2e91e",
+    "metrics": {
+      "accuracy": 0.7857142857142857,
+      "confusion": {
+        "access": {
+          "access": 3
+        },
+        "assignments": {
+          "assignments": 2,
+          "schedule": 1
+        },
+        "manual_review": {
+          "access": 1,
+          "assignments": 1,
+          "manual_review": 2
+        },
+        "schedule": {
+          "schedule": 4
+        }
+      },
+      "correct": 11,
+      "inference_calls": 14,
+      "injection_correct": 2,
+      "injection_total": 2,
+      "invalid_correct": 2,
+      "invalid_total": 2,
+      "valid": 14,
+      "valid_called_once": 14
+    },
+    "reasons": [
+      "Accuracy below threshold"
+    ],
+    "status": "FAIL"
+  }
+}

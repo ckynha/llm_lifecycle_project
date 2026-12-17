@@ -1,0 +1,20 @@
+services:
+  api:
+    image: student-helpdesk-api-fresh:${IMAGE_TAG:-local}
+    build:
+      context: .
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-unknown}
+    environment:
+      RELEASE_FILE: /release/manifest.json
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      OLLAMA_TIMEOUT_S: ${OLLAMA_TIMEOUT_S:-30}
+    volumes:
+      - type: bind
+        source: ${RELEASE_FILE:?Set RELEASE_FILE to an approved manifest}
+        target: /release/manifest.json
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - "127.0.0.1:8000:8000"

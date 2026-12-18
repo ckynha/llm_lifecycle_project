@@ -321,7 +321,9 @@
       "exit": 0,
       "expected": 0,
       "log": "audit-docker-simulated-incident.log",
-      "passed": true
+      "passed": true,
+      "report": "artifacts/revalidation/deployment/historical_incident_replay.json",
+      "scenario": "historical archived replay"
     },
     "docker-smoke-candidate": {
       "duration_s": 0.56,
@@ -376,6 +378,20 @@
       "expected": 0,
       "log": "audit-docker-up-stable.log",
       "passed": true
+    }
+  },
+  "supplementary_checks": {
+    "docker-current-simulated-incident": {
+      "exit": 0,
+      "expected": 0,
+      "inputs": [
+        "artifacts/revalidation/deployment/requests.jsonl",
+        "artifacts/revalidation/deployment/simulated.jsonl"
+      ],
+      "passed": true,
+      "readme_replay_matches": true,
+      "report": "artifacts/revalidation/deployment/incident.json",
+      "scenario": "synthetic on current releases, simulated latency 3 × observed stable p95"
     }
   }
 }

@@ -6,6 +6,8 @@
 
 Историческая проверенная версия — тег [`mlops-submission`](https://github.com/ckynha/llm_lifecycle_project/tree/mlops-submission), коммит `1ce27b30a49662566b81f00c4025b484d947f3a4`. [Успешный GitHub Actions run 50089176171](https://github.com/ckynha/llm_lifecycle_project/actions/runs/50089176171) относится именно к этому коммиту. Сохранённые результаты ранних экспериментов и релизов имеют собственные Git-коммиты и остаются доступными для проверки.
 
+Актуальные исправления и свежая оценка опубликованы в [`main`](https://github.com/ckynha/llm_lifecycle_project/tree/main). [GitHub Actions run 50299115749](https://github.com/ckynha/llm_lifecycle_project/actions/runs/50299115749) успешно завершился для коммита с проверенными артефактами `4eb26cf45d7c702be04b9a40cc9c978d6eb99fc8`. [История запусков main](https://github.com/ckynha/llm_lifecycle_project/actions/workflows/ci.yml?query=branch%3Amain).
+
 **Качество на фиксированном наборе из 16 обращений**
 
 | Промпт | Верно на 14 валидных | Gate |
@@ -185,6 +187,15 @@ python -m monitoring summarize --logs .runtime/incident.jsonl \
   --reference-release "$REFERENCE" --output .runtime/incident.json
 ```
 
+На свежих наблюдаемых логах также проверен синтетический инцидент для нового v3 с двумя таймаутами и задержкой в три раза выше p95 текущего стабильного v2. Оба сигнала сработали. Синтетические строки явно помечены `simulated: true`. Повторить расчёт можно по сохранённым данным:
+
+```bash
+REFERENCE="$(python -c 'import json; print(json.load(open("artifacts/revalidation/v2/publication.json"))["release_id"])')"
+cat artifacts/revalidation/deployment/{requests,simulated}.jsonl > .runtime/current-incident.jsonl
+python -m monitoring summarize --logs .runtime/current-incident.jsonl \
+  --reference-release "$REFERENCE" --output .runtime/current-incident.json
+```
+
 При появлении сигнала диспетчер проверяет состояние Ollama, ошибки и качество, затем выполняет описанный выше откат с повторным smoke-тестом. За корректностью маршрутов реальных заявок наблюдают по обезличенным подтверждённым меткам и request_id.
 
 ## Автоматические проверки и ограничения
@@ -194,7 +205,7 @@ source .venv/bin/activate
 bash scripts/ci.sh
 ```
 
-Команда выполняет тесты API, pipeline и мониторинга, проверяет фиктивные PASS/FAIL и блокировку фиктивной публикации, а также сверяет сохранённые реальные отчёты с Git-историей и пересчитывает gate. Тесты адаптера проверяют все четыре допустимые категории ответа Ollama. Для CI достаточно Python и Git: запуск Ollama, MLflow, платный API и GPU не нужны. В свежей проверке прошли 67 тестов и сверка текущих реальных отчётов. Намеренные изменения классификатора и промпта в изолированных копиях привели к коду завершения CI 1. Настроен [GitHub Actions](.github/workflows/ci.yml) с полной историей checkout. Исторический workflow [50089176171](https://github.com/ckynha/llm_lifecycle_project/actions/runs/50089176171) и [job 154430411558](https://github.com/ckynha/llm_lifecycle_project/actions/runs/50089176171/job/154430411558) успешно завершились на коммите `1ce27b30a49662566b81f00c4025b484d947f3a4`. [Доказательства проверок](artifacts/ci/verification.json) сохраняют результаты и версии.
+Команда выполняет тесты API, pipeline и мониторинга, проверяет фиктивные PASS/FAIL и блокировку фиктивной публикации, а также сверяет сохранённые реальные отчёты с Git-историей и пересчитывает gate. Тесты адаптера проверяют все четыре допустимые категории ответа Ollama. Для CI достаточно Python и Git: запуск Ollama, MLflow, платный API и GPU не нужны. В свежей проверке прошли 67 тестов и сверка текущих реальных отчётов. Намеренные изменения классификатора и промпта в изолированных копиях привели к коду завершения CI 1. Настроен [GitHub Actions](.github/workflows/ci.yml) с полной историей checkout. Удалённый [run 50299115749](https://github.com/ckynha/llm_lifecycle_project/actions/runs/50299115749), [job 155148331663](https://github.com/ckynha/llm_lifecycle_project/actions/runs/50299115749/job/155148331663) успешно завершились на коммите `4eb26cf45d7c702be04b9a40cc9c978d6eb99fc8`, включая установку зависимостей и `scripts/ci.sh`. [Доказательства проверок](artifacts/ci/verification.json) сохраняют результаты и версии, в том числе исторический запуск.
 
 ### Обновление реальных доказательств после изменения inference
 

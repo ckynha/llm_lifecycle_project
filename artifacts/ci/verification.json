@@ -89,7 +89,7 @@
     "saved_evidence_verified": true,
     "tests_passed": 18
   },
-  "hosted_ci": {
+  "historical_hosted_ci": {
     "conclusion": "success",
     "configured": true,
     "head_sha": "1ce27b30a49662566b81f00c4025b484d947f3a4",
@@ -101,6 +101,30 @@
     "run_url": "https://github.com/ckynha/llm_lifecycle_project/actions/runs/50089176171",
     "scope": "Historical confirmed run for the recorded head_sha. Results do not certify later changes.",
     "tag": "mlops-submission"
+  },
+  "hosted_ci": {
+    "conclusion": "success",
+    "configured": true,
+    "head_sha": "4eb26cf45d7c702be04b9a40cc9c978d6eb99fc8",
+    "job_conclusion": "success",
+    "job_id": 155148331663,
+    "job_url": "https://github.com/ckynha/llm_lifecycle_project/actions/runs/50299115749/job/155148331663",
+    "repository": "https://github.com/ckynha/llm_lifecycle_project",
+    "run_confirmed": true,
+    "run_id": 50299115749,
+    "run_url": "https://github.com/ckynha/llm_lifecycle_project/actions/runs/50299115749",
+    "scope": "Confirmed run on the commit publishing corrected sources and fresh evaluation artifacts. Later documentation/evidence commits have their own workflow runs.",
+    "status": "completed",
+    "steps_confirmed_successful": [
+      "Set up job",
+      "Run actions/checkout@v4",
+      "Run actions/setup-python@v5",
+      "Run python -m pip install -r requirements.txt",
+      "Run bash scripts/ci.sh",
+      "Post Run actions/setup-python@v5",
+      "Post Run actions/checkout@v4",
+      "Complete job"
+    ]
   },
   "local_stage9": {
     "exit_code": 0,
@@ -128,6 +152,15 @@
       "separate_clone": true
     },
     "docker": {
+      "current_incident": {
+        "action": "exercise_rollback",
+        "both_signals": true,
+        "evidence": "artifacts/revalidation/deployment/incident.json",
+        "reference_p95_ms": 567.639,
+        "simulated_p95_ms": 1702.917,
+        "synthetic_requests": 20,
+        "timeouts": 2
+      },
       "evidence": "artifacts/revalidation/deployment/execution.json",
       "exit_code": 0,
       "image_id": "sha256:e3689621249b0a4c3482a22a46482c5a5276e718c6e6e578f4ba46fa1f1c1f66",
@@ -139,6 +172,10 @@
       "wrong_expected_engine_rejected": true
     },
     "local_ci": {
+      "archive_readme_block_verified": true,
+      "clean_commit": "4eb26cf45d7c702be04b9a40cc9c978d6eb99fc8",
+      "clean_commit_exit_code": 0,
+      "clean_tree": true,
       "current_gates": {
         "v1": "FAIL",
         "v2": "PASS",

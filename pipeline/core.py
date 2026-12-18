@@ -19,6 +19,7 @@ from fastapi.testclient import TestClient
 from app.main import create_app, normalized_digest
 from app.ollama import OllamaBackend, Prediction
 from app.schemas import CATEGORIES
+from pipeline.provenance import source_hashes, verify_current_sources
 from pipeline.quality import gate, score
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -112,10 +113,7 @@ def sources(variant, mode, scenario):
         "variant": variant, "mode": mode, "scenario": scenario if mode == "fixture" else None,
         "git_commit": git("rev-parse", "HEAD"), "python": platform.python_version(),
         "packages": packages, "hashes": {name: digest(data) for name, data in snapshots.items()},
-        "source_hashes": {
-            str(file.relative_to(ROOT)): digest(file.read_bytes())
-            for file in sorted([*ROOT.glob("app/*.py"), *ROOT.glob("pipeline/*.py"), *requirements])
-        },
+        "source_hashes": source_hashes(ROOT),
         "model": json.loads(snapshots["model.lock.json"]),
     }
     return snapshots, metadata
@@ -239,6 +237,7 @@ def run_evaluation(inputs, directory, backend, examples, run_id, tracking):
     release = {
         "release_id": f"eval-{inputs['run_key']}", "variant": inputs["variant"],
         "model": snapshot["model"], "model_digest": snapshot["digest"],
+        "ollama_version": snapshot["ollama_version"],
         "options": snapshot["options"], "prompt": (directory / "prompt.txt").read_text(),
         "prompt_sha256": inputs["hashes"]["prompt.txt"],
         "git_commit": inputs["git_commit"], "run_id": run_id or inputs["run_key"], "prompt_uri": "",
@@ -357,12 +356,20 @@ def publish(key, runtime=None):
         run_id = run.info.run_id
         release_id = f"{inputs['git_commit'][:12]}-{run_id}"
         releases = runtime_dir(runtime) / "releases"
-        releases.mkdir(parents=True, exist_ok=True)
         release_file = releases / f"{release_id}.json"
+        reused = release_file.exists()
+        publication_path = directory / "publication.json"
+        if publication_path.exists() and not reused:
+            raise ValueError("Published release manifest is missing")
+        if not reused:
+            # A new release must be evaluated using the current source files.
+            verify_current_sources(inputs, ROOT)
+        releases.mkdir(parents=True, exist_ok=True)
         model = inputs["model"]
         manifest = {
             "release_id": release_id, "variant": inputs["variant"], "model": model["model"],
-            "model_digest": model["digest"], "options": model["options"],
+            "model_digest": model["digest"], "ollama_version": model["ollama_version"],
+            "options": model["options"],
             "prompt": (directory / "prompt.txt").read_text(),
             "prompt_sha256": inputs["hashes"]["prompt.txt"], "git_commit": inputs["git_commit"],
             "run_id": run_id, "gate": result["status"], "gate_sha256": gate_sha256,
@@ -376,9 +383,13 @@ def publish(key, runtime=None):
             "prompt_sha256": manifest["prompt_sha256"],
         }
         published_uri = run.data.tags.get("published_prompt_uri")
-        reused = release_file.exists()
         if reused:
-            existing = read_json(release_file)
+            release_bytes = release_file.read_bytes()
+            if publication_path.exists() and (
+                read_json(publication_path)["release_sha256"] != digest(release_bytes)
+            ):
+                raise ValueError("Stored release manifest SHA-256 differs from publication")
+            existing = json.loads(release_bytes)
             uri, version = existing["prompt_uri"], existing["prompt_version"]
             if uri != published_uri:
                 raise ValueError("Stored prompt reference differs from tracked release")
@@ -390,17 +401,21 @@ def publish(key, runtime=None):
         tracking.verify_prompt(uri, version, manifest["prompt"], prompt_tags)
         manifest.update({"prompt_uri": uri, "prompt_version": version})
         if reused:
-            if existing != manifest:
+            # Previously published manifests have no embedded Ollama version.
+            # Their immutable bytes and publication SHA must be preserved.
+            comparable = {"ollama_version": model["ollama_version"], **existing}
+            if comparable != manifest:
                 raise ValueError("Stored release manifest differs from approved release")
         else:
             client.set_tag(run_id, "published_prompt_uri", uri)
-            atomic_write(release_file, json_bytes(manifest), mode=0o644)
+            release_bytes = json_bytes(manifest)
+            atomic_write(release_file, release_bytes, mode=0o644)
         client.set_tag(run_id, "published_release_id", release_id)
         client.set_trace_tag(report["trace"]["trace_id"], "published_prompt_uri", uri)
         publication = {
             "release_file": str(release_file), "release_id": release_id,
-            "release_sha256": digest(release_file.read_bytes()), "prompt_uri": uri,
+            "release_sha256": digest(release_bytes), "prompt_uri": uri,
             "run_id": run_id, "reused": reused,
         }
-        atomic_write(directory / "publication.json", json_bytes(publication))
+        atomic_write(publication_path, json_bytes(publication))
         return publication

@@ -26,28 +26,5 @@ expect_exit 1 "$PYTHON_BIN" -m pipeline publish --run-key ci-pass \
     --runtime-dir "$runtime_dir"
 test ! -e "$runtime_dir/releases"
 
-# Validate persisted real evaluation evidence when it is present in the checkout.
-"$PYTHON_BIN" - <<'PY'
-import subprocess
-from pathlib import Path
-
-from pipeline.core import digest, read_json, validation, verify_inputs
-
-for variant in ("v1", "v2", "v3"):
-    directory = Path("artifacts/evaluations") / variant
-    if not directory.exists():
-        if directory.parent.exists():
-            raise ValueError(f"Missing saved evaluation: {variant}")
-        continue
-    inputs = verify_inputs(directory)
-    if inputs["mode"] != "ollama" or inputs["variant"] != variant:
-        raise ValueError(f"Unexpected evaluation identity: {variant}")
-    _, calculated_gate = validation(directory, inputs)
-    if calculated_gate != read_json(directory / "gate.json"):
-        raise ValueError(f"Stored gate differs from evaluation: {variant}")
-    for path, expected_hash in inputs["source_hashes"].items():
-        source = subprocess.check_output(["git", "show", f"{inputs['git_commit']}:{path}"])
-        if digest(source) != expected_hash:
-            raise ValueError(f"Historical source hash mismatch: {variant}/{path}")
-    print(f"Verified saved evaluation {variant}: {calculated_gate['status']}")
-PY
+# Verify historical evidence and require fresh real evaluations for changed sources.
+"$PYTHON_BIN" -m pipeline.provenance

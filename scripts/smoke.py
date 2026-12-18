@@ -2,13 +2,18 @@
 
 import argparse
 import json
+import os
+import re
+from hashlib import sha256
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from uuid import UUID
 
 
-VERSION_FIELDS = ("variant", "release_id", "git_commit", "model_digest", "prompt_sha256", "run_id")
+VERSION_FIELDS = (
+    "variant", "release_id", "git_commit", "model", "model_digest", "prompt_sha256", "run_id", "prompt_uri",
+)
 
 
 def get_json(base_url, path, payload=None):
@@ -34,11 +39,29 @@ def check(condition, message):
 
 
 def verify(args, report):
-    manifest = json.loads(args.manifest.read_text())
+    check(bool(args.release_sha256 and re.fullmatch(r"[a-fA-F0-9]{64}", args.release_sha256)),
+          "Expected manifest SHA-256 is required; use --release-sha256 or RELEASE_SHA256")
+    data = args.manifest.read_bytes()
+    expected_hash = args.release_sha256.lower()
+    check(sha256(data).hexdigest() == expected_hash, "Release manifest SHA-256 mismatch")
+    manifest = json.loads(data)
     check(manifest["gate"] == "PASS", "Release manifest is not approved")
     expected = {field: manifest[field] for field in VERSION_FIELDS}
     for field, value in expected.items():
         check(isinstance(value, str) and bool(value), f"Invalid manifest field: {field}")
+    embedded_version = manifest.get("ollama_version")
+    if embedded_version and args.ollama_version:
+        check(embedded_version == args.ollama_version, "Expected Ollama version differs from the release manifest")
+    ollama_version = embedded_version or args.ollama_version
+    check(isinstance(ollama_version, str) and bool(ollama_version.strip()),
+          "Expected Ollama version is required for archived releases")
+    check(isinstance(manifest["options"], dict), "Invalid manifest options")
+    expected.update({
+        "manifest_sha256": expected_hash,
+        "ollama_version": ollama_version,
+        "options": manifest["options"],
+        "prompt_version": manifest["prompt_version"],
+    })
     if args.service_commit is not None:
         expected["service_git_commit"] = args.service_commit
     report["expected_version"] = expected
@@ -72,6 +95,10 @@ def verify(args, report):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--release-sha256", default=os.getenv("RELEASE_SHA256"),
+                        help="expected SHA-256 from the approved publication.json")
+    parser.add_argument("--ollama-version", default=os.getenv("RELEASE_OLLAMA_VERSION"),
+                        help="expected locked engine version for an archived manifest")
     parser.add_argument("--base-url", default="http://127.0.0.1:8000")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--service-commit")

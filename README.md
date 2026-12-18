@@ -2,7 +2,9 @@
 
 Учебный проект MLOps, путь А. Диспетчер получает от локальной Qwen3 4B одну из четырёх категорий: `access`, `schedule`, `assignments`, `manual_review`. Окончательный маршрут подтверждает человек.
 
-[Паспорт и результаты](project_passport.md) · [План](PLAN.md) · [Рубрика оценки](eval/rubric.md) · [Архив проверки](artifacts/)
+[Репозиторий](https://github.com/ckynha/llm_lifecycle_project) · [Паспорт и результаты](project_passport.md) · [План](PLAN.md) · [Рубрика оценки](eval/rubric.md) · [Архив проверки](artifacts/)
+
+Историческая проверенная версия — тег [`mlops-submission`](https://github.com/ckynha/llm_lifecycle_project/tree/mlops-submission), коммит `1ce27b30a49662566b81f00c4025b484d947f3a4`. [Успешный GitHub Actions run 50089176171](https://github.com/ckynha/llm_lifecycle_project/actions/runs/50089176171) относится именно к этому коммиту. Сохранённые результаты ранних экспериментов и релизов имеют собственные Git-коммиты и остаются доступными для проверки.
 
 **Качество на фиксированном наборе из 16 обращений**
 
@@ -38,12 +40,13 @@ curl -fsS http://127.0.0.1:11434/api/tags
 cat model.lock.json
 ```
 
-Для запуска уже проверенных версий используются переносимые манифесты из истории проекта. В корне выполните:
+Для запуска уже проверенной версии v3 используются переносимый манифест из истории проекта, его ожидаемый SHA-256 из `publication.json` и версия Ollama из соответствующего архивного lock-файла. Переменная `RELEASE_SHA256` обязательна: её значение берите из доверенной записи публикации, а не вычисляйте по файлу, полученному для запуска. Для новых манифестов версия Ollama уже включена в манифест. В корне выполните:
 
 ```bash
-STABLE="$(python -c 'import json; print(json.load(open("artifacts/evaluations/v2/publication.json"))["release_file"])')"
-CANDIDATE="$(python -c 'import json; print(json.load(open("artifacts/evaluations/v3/publication.json"))["release_file"])')"
-export RELEASE_FILE="$PWD/$CANDIDATE"
+PUBLICATION=artifacts/evaluations/v3/publication.json
+export RELEASE_FILE="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["release_file"])' "$PUBLICATION")"
+export RELEASE_SHA256="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["release_sha256"])' "$PUBLICATION")"
+export RELEASE_OLLAMA_VERSION="$(python -c 'import json; print(json.load(open("artifacts/evaluations/v3/model.lock.json"))["ollama_version"])')"
 export SERVICE_GIT_COMMIT="$(git rev-parse HEAD)"
 
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log
@@ -59,7 +62,7 @@ curl -fsS http://127.0.0.1:8000/predict \
   -d '{"text":"После смены пароля не могу войти в личный кабинет"}'
 ```
 
-Ожидаемая категория — `access`. Ответ также содержит `release_id` и `request_id`. Пустой и слишком длинный запрос возвращает 422; ошибки backend — 502/503/504. `/version` показывает версию выпуска и отдельно commit сервиса. Настройки находятся в [.env.example](.env.example). Для изменения параметров используйте переменные окружения.
+Ожидаемая категория — `access`. Ответ также содержит `release_id` и `request_id`. Пустой и слишком длинный запрос возвращает 422; ошибки backend — 502/503/504. `/version` показывает версию выпуска, SHA-256 манифеста (`manifest_sha256`), версию Ollama, параметры генерации (`options`) и отдельно commit сервиса. Сервис сверяет весь манифест с ожидаемым SHA-256 до запуска, затем проверяет digest модели и версию Ollama. Настройки находятся в [.env.example](.env.example). Для изменения параметров используйте переменные окружения.
 
 ## Повтор оценки и публикации
 
@@ -90,7 +93,7 @@ python -m pipeline publish --run-key "$DEMO-v3"
 
 Каждый шаг можно запустить отдельно (`prepare` требует `--variant`, остальные — только `--run-key`). Для остановки после оценки используйте `run --through evaluate`; порог проверяется отдельным `validate`. Новые каталоги находятся в `.runtime/runs/$DEMO-vN/` и содержат снимки входов, `evaluation.json`, `gate.json` и, после PASS, `publication.json`. Реальная оценка требует закоммиченных исходников, фиксированного набора, указанной версии Ollama и digest модели.
 
-Откройте MLflow по адресу [http://127.0.0.1:5050](http://127.0.0.1:5050). В эксперименте `student_helpdesk_router` найдите run по ID из `gate.json`. В нём доступны параметры, метрики, артефакты и trace. Prompt Registry `student_helpdesk_router` содержит версии выпущенных промптов; URI находится в `publication.json`. Номера Registry и run ID нового запуска будут отличаться от сохранённых исторических значений.
+Откройте MLflow по адресу [http://127.0.0.1:5050](http://127.0.0.1:5050). В эксперименте `student_helpdesk_router` найдите run по ID из `gate.json`. В нём доступны параметры, метрики, артефакты и trace. Prompt Registry `student_helpdesk_router` содержит версии выпущенных промптов; URI находится в `publication.json`. Номера Registry и run ID нового запуска будут отличаться от сохранённых исторических значений. Новая публикация содержит `release_file`, `release_sha256` и данные о Registry. В самом новом манифесте сохранена версия Ollama; архивные манифесты и их хеши оставлены неизменными. Храните `publication.json` отдельно от манифеста как доверенную запись публикации.
 
 ## Airflow
 
@@ -119,15 +122,20 @@ export AIRFLOW__CORE__LOAD_EXAMPLES=False
 ```bash
 STABLE="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["release_file"])' ".runtime/runs/$DEMO-v2/publication.json")"
 CANDIDATE="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["release_file"])' ".runtime/runs/$DEMO-v3/publication.json")"
+STABLE_SHA256="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["release_sha256"])' ".runtime/runs/$DEMO-v2/publication.json")"
+CANDIDATE_SHA256="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["release_sha256"])' ".runtime/runs/$DEMO-v3/publication.json")"
 export GIT_COMMIT="$(git rev-parse HEAD)"
 export IMAGE_TAG="$(git rev-parse --short HEAD)"
 export RELEASE_FILE="$STABLE"
+export RELEASE_SHA256="$STABLE_SHA256"
+unset RELEASE_OLLAMA_VERSION # Новые манифесты содержат собственную версию Ollama.
 docker compose build
 
 start_and_check() {
   docker compose up -d --force-recreate
   curl -fsS --retry 20 --retry-connrefused --retry-delay 1 --retry-all-errors http://127.0.0.1:8000/health
   python scripts/smoke.py --manifest "$RELEASE_FILE" \
+    --release-sha256 "$RELEASE_SHA256" \
     --service-commit "$GIT_COMMIT" --output ".runtime/smoke-$1.json"
 }
 
@@ -136,16 +144,20 @@ python -m monitoring probe --base-url http://127.0.0.1:8000 --output .runtime/qu
 docker logs "$(docker compose ps -q api)" > .runtime/requests-stable.jsonl
 
 export RELEASE_FILE="$CANDIDATE"
+export RELEASE_SHA256="$CANDIDATE_SHA256"
 start_and_check candidate
 python -m monitoring probe --base-url http://127.0.0.1:8000 --output .runtime/quality-candidate.json
 docker logs "$(docker compose ps -q api)" > .runtime/requests-candidate.jsonl
 
-# Откат — снова монтируем предыдущий неизменённый манифест.
+# Откат — снова монтируем предыдущий неизменённый манифест с его исходным хешем.
 export RELEASE_FILE="$STABLE"
+export RELEASE_SHA256="$STABLE_SHA256"
 start_and_check rollback
 docker logs "$(docker compose ps -q api)" > .runtime/requests-rollback.jsonl
 docker compose down
 ```
+
+Для архивных выпусков используйте `RELEASE_FILE` и `RELEASE_SHA256` из `artifacts/evaluations/v2/publication.json` или `artifacts/evaluations/v3/publication.json`, а `RELEASE_OLLAMA_VERSION` — из `model.lock.json` того же каталога оценки. Для smoke архивного выпуска передайте `--ollama-version "$RELEASE_OLLAMA_VERSION"`. При переключении версии нужно менять файл манифеста и его ожидаемый хеш вместе.
 
 Исторические реальные smoke-тесты выполнены с образом `student-helpdesk-api-fresh:f90538d`. Результаты всех стадий — [artifacts/deployment/smoke.json](artifacts/deployment/smoke.json) и [quality.json](artifacts/deployment/quality.json).
 
@@ -180,8 +192,42 @@ source .venv/bin/activate
 bash scripts/ci.sh
 ```
 
-Команда выполняет тесты API, pipeline, мониторинга, фиктивные PASS/FAIL, блокировку фиктивной публикации и проверку сохранённых реальных отчётов с Git-историей. Для неё достаточно Python и Git. Настроен [GitHub Actions](.github/workflows/ci.yml) с полной историей checkout. Скрипт успешно выполнен в чистом локальном клоне с заново установленными зависимостями; там же прошли реальные оценки, повторная публикация, быстрый старт и Compose config. [Доказательства проверки](artifacts/ci/verification.json). Удалённый запуск workflow пока не проводился.
+Команда выполняет тесты API, pipeline и мониторинга, проверяет фиктивные PASS/FAIL и блокировку фиктивной публикации, а также сверяет сохранённые реальные отчёты с Git-историей и пересчитывает gate. Тесты адаптера проверяют все четыре допустимые категории ответа Ollama. Для CI достаточно Python и Git: запуск Ollama, MLflow, платный API и GPU не нужны. Настроен [GitHub Actions](.github/workflows/ci.yml) с полной историей checkout. Исторический workflow [50089176171](https://github.com/ckynha/llm_lifecycle_project/actions/runs/50089176171) и [job 154430411558](https://github.com/ckynha/llm_lifecycle_project/actions/runs/50089176171/job/154430411558) успешно завершились на коммите `1ce27b30a49662566b81f00c4025b484d947f3a4`. [Доказательства исторической проверки](artifacts/ci/verification.json) сохраняют исходные результаты и версии.
 
-Если backend не отвечает, проверьте `/api/version`, `/api/tags`, digest и `OLLAMA_BASE_URL`. Ошибка старта API может означать несовпадение digest модели или повреждённый манифест. Если prepare отклоняет повторный ключ, выберите новый run key или восстановите исходные входы. При недоступности MLflow проверьте адрес и порт 5050. Если порт 8000 занят, остановите прежний сервис перед Compose.
+### Обновление реальных доказательств после изменения inference
+
+CI сопоставляет актуальный код `app/`, `pipeline/`, `requirements*.txt`, выбранный промпт, golden, lock модели и gate с сохранёнными хешами исторических входов. Если изменились эти входы или уже существует каталог `artifacts/revalidation/`, необходим полный комплект свежих реальных оценок v1/v2/v3. Скрипт сверяет текущие файлы, сохранённые снимки и хеши, пересчитывает решение gate и требует PASS для v2 и v3. Для v1 сохраняется фактический результат сравнения. Изменения только документации не требуют повторного inference.
+
+Для обновления доказательств сначала закоммитьте изменения исходников, затем в чистом рабочем дереве запустите Ollama и MLflow по инструкции выше. Все три оценки должны использовать один и тот же закоммиченный код, модель, параметры и набор. Выполните в Bash из корня репозитория:
+
+```bash
+REVALIDATION="revalidation-$(date +%Y%m%d-%H%M%S)-$$"
+for VARIANT in v1 v2 v3; do
+  KEY="$REVALIDATION-$VARIANT"
+  if python -m pipeline run --variant "$VARIANT" --run-key "$KEY"; then
+    STATUS=0
+  else
+    STATUS=$?
+  fi
+  if [ "$STATUS" -ne 0 ] && { [ "$VARIANT" != v1 ] || [ "$STATUS" -ne 2 ]; }; then
+    echo "Не удалось обновить реальную оценку $VARIANT: код $STATUS" >&2
+    exit "$STATUS"
+  fi
+done
+
+for VARIANT in v1 v2 v3; do
+  KEY="$REVALIDATION-$VARIANT"
+  TARGET="artifacts/revalidation/$VARIANT"
+  mkdir -p "$TARGET"
+  for FILE in inputs.json evaluation.json gate.json prompt.txt golden.jsonl thresholds.json model.lock.json; do
+    cp ".runtime/runs/$KEY/$FILE" "$TARGET/$FILE" || exit 1
+  done
+done
+bash scripts/ci.sh
+```
+
+Сохраните обновлённые отчёты отдельным Git-коммитом. В проверке QA и CI используйте именно текущие файлы из `artifacts/revalidation/`; `artifacts/evaluations/` остаётся историческим архивом соответствующих runs. Реальные отчёты нельзя заменять результатами fixture. Если очередная реальная версия не проходит порог, разберите ошибки перед публикацией. Свежий hosted CI подтверждается только после успешного запуска workflow на новом коммите.
+
+Если backend не отвечает, проверьте `/api/version`, `/api/tags`, digest и `OLLAMA_BASE_URL`. Ошибка старта API может означать несовпадение SHA-256 манифеста, digest модели, версии Ollama или некорректный архивный источник `RELEASE_OLLAMA_VERSION`. Сверьте ожидаемый хеш с записью доверенной публикации, а не с вычисленным хешем изменённого файла. Если prepare отклоняет повторный ключ, выберите новый run key или восстановите исходные входы. При недоступности MLflow проверьте адрес и порт 5050. Если порт 8000 занят, остановите прежний сервис перед Compose.
 
 Результаты качества относятся к малому синтетическому набору. Модель может ошибаться на новых формулировках и атаках. Лимит ввода 500 символов, категория ограничена четырьмя значениями, персональные данные для учебного проекта не используются.

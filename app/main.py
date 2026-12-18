@@ -13,7 +13,7 @@ from pydantic import ValidationError
 from app.ollama import (
     BackendError, BackendTimeout, BackendUnavailable, InvalidModelResponse, OllamaBackend,
 )
-from app.release import load_release
+from app.release import expected_ollama_version, load_release
 from app.schemas import ModelAnswer, PredictRequest, PredictResponse
 
 
@@ -31,18 +31,29 @@ def normalized_digest(value):
 def create_app(release: dict | None = None, backend=None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app):
-        manifest = load_release(release, os.getenv("RELEASE_FILE", ".runtime/releases/selected.json"))
+        manifest, manifest_sha256 = load_release(
+            release, os.getenv("RELEASE_FILE", ".runtime/releases/selected.json"),
+            expected_sha256=os.getenv("RELEASE_SHA256"),
+        )
+        verify_deployment = release is None or backend is None
+        if verify_deployment:
+            if manifest.gate != "PASS" or not manifest.prompt_uri:
+                raise RuntimeError("An approved release is required")
+            version = expected_ollama_version(manifest, os.getenv("RELEASE_OLLAMA_VERSION"))
+            manifest = manifest.model_copy(update={"ollama_version": version})
         app.state.release = manifest
+        app.state.manifest_sha256 = manifest_sha256
         app.state.backend = backend if backend is not None else OllamaBackend.from_environment()
         try:
-            if backend is None:
-                if manifest.gate != "PASS" or not manifest.prompt_uri:
-                    raise RuntimeError("An approved release is required")
+            if verify_deployment:
                 try:
-                    actual = app.state.backend.model_digest(manifest.model)
+                    actual_version = app.state.backend.version()
+                    actual_digest = app.state.backend.model_digest(manifest.model)
                 except BackendError:
-                    raise RuntimeError("Installed model could not be verified") from None
-                if normalized_digest(actual) != normalized_digest(manifest.model_digest):
+                    raise RuntimeError("Installed Ollama runtime could not be verified") from None
+                if actual_version != manifest.ollama_version:
+                    raise RuntimeError("Installed Ollama version mismatch")
+                if normalized_digest(actual_digest) != normalized_digest(manifest.model_digest):
                     raise RuntimeError("Installed model digest mismatch")
             yield
         finally:
@@ -92,7 +103,7 @@ def create_app(release: dict | None = None, backend=None) -> FastAPI:
     @app.get("/version")
     def version():
         return {
-            **app.state.release.public_version(),
+            **app.state.release.public_version(app.state.manifest_sha256),
             "service_git_commit": os.getenv("SERVICE_GIT_COMMIT"),
         }
 

@@ -44,6 +44,7 @@ def start(inputs, directory):
     client()
     mlflow.set_experiment(EXPERIMENT)
     tags = {name: inputs[name] for name in ("git_commit", "variant", "mode", "input_fingerprint")}
+    tags["golden_sha256"] = inputs["hashes"]["golden.jsonl"]
     with mlflow.start_run(run_name=inputs["run_key"], tags=tags) as run:
         mlflow.log_params(parameters(inputs))
         mlflow.log_artifact(str(directory / "inputs.json"))

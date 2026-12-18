@@ -90,9 +90,17 @@
     "tests_passed": 18
   },
   "hosted_ci": {
+    "conclusion": "success",
     "configured": true,
-    "reason": "New local repository has no GitHub remote yet",
-    "run_confirmed": false
+    "head_sha": "1ce27b30a49662566b81f00c4025b484d947f3a4",
+    "job_id": 154430411558,
+    "job_url": "https://github.com/ckynha/llm_lifecycle_project/actions/runs/50089176171/job/154430411558",
+    "repository": "https://github.com/ckynha/llm_lifecycle_project",
+    "run_confirmed": true,
+    "run_id": 50089176171,
+    "run_url": "https://github.com/ckynha/llm_lifecycle_project/actions/runs/50089176171",
+    "scope": "Historical confirmed run for the recorded head_sha. Results do not certify later changes.",
+    "tag": "mlops-submission"
   },
   "local_stage9": {
     "exit_code": 0,

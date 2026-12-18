@@ -1,0 +1,381 @@
+{
+  "commit": "de72ff790f87c5fa942030b7f0a622539a6a47f1",
+  "finished": "2026-12-18T15:46:33.456721",
+  "mode": "docker",
+  "started": "2026-12-18T15:44:09.468947",
+  "steps": {
+    "docker-build": {
+      "duration_s": 116.73,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-docker-build.log",
+      "passed": true
+    },
+    "docker-candidate-resources": {
+      "duration_s": 1.08,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-docker-candidate-resources.log",
+      "passed": true
+    },
+    "docker-cleanup": {
+      "passed": true,
+      "remaining_containers": []
+    },
+    "docker-compose-config": {
+      "duration_s": 0.13,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-docker-compose-config.log",
+      "passed": true
+    },
+    "docker-compose-version": {
+      "duration_s": 0.08,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-docker-compose-version.log",
+      "passed": true
+    },
+    "docker-container-candidate": {
+      "container_manifest_sha256": "8dca836aac8ae4ce6f0adf8251ae8cc9b0c5a5ea73ebfcecf6453c4fe1e19a6a",
+      "expected_manifest_sha256": "8dca836aac8ae4ce6f0adf8251ae8cc9b0c5a5ea73ebfcecf6453c4fe1e19a6a",
+      "id": "8aac0f086f82da5ea8904437913a9b61c5b9bc625d36ebe767fabe01ee0e2c2f",
+      "image": "student-helpdesk-api-fresh:de72ff7-recheck",
+      "image_id": "sha256:e3689621249b0a4c3482a22a46482c5a5276e718c6e6e578f4ba46fa1f1c1f66",
+      "manifest": "artifacts/revalidation/releases/de72ff790f87-d77947c8c15e4d5da6eb0811a74ec0a8.json",
+      "manifest_sha256": "8dca836aac8ae4ce6f0adf8251ae8cc9b0c5a5ea73ebfcecf6453c4fe1e19a6a",
+      "mounts": [
+        {
+          "Destination": "/release/manifest.json",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "artifacts/revalidation/releases/de72ff790f87-d77947c8c15e4d5da6eb0811a74ec0a8.json",
+          "Type": "bind"
+        }
+      ],
+      "passed": true,
+      "ports": {
+        "8000/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8000"
+          }
+        ]
+      },
+      "project": "codex-llm-recheck",
+      "running": true,
+      "user": "api"
+    },
+    "docker-container-rollback": {
+      "container_manifest_sha256": "2747754b155354c3a57bb6f64883efaf81e4bc3280c8a7de5dacf7e61244a35f",
+      "expected_manifest_sha256": "2747754b155354c3a57bb6f64883efaf81e4bc3280c8a7de5dacf7e61244a35f",
+      "id": "b8c77323d2c3c5819a8cab7246741206b286d34c98e73d7ce2250a6511c91451",
+      "image": "student-helpdesk-api-fresh:de72ff7-recheck",
+      "image_id": "sha256:e3689621249b0a4c3482a22a46482c5a5276e718c6e6e578f4ba46fa1f1c1f66",
+      "manifest": "artifacts/revalidation/releases/de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269.json",
+      "manifest_sha256": "2747754b155354c3a57bb6f64883efaf81e4bc3280c8a7de5dacf7e61244a35f",
+      "mounts": [
+        {
+          "Destination": "/release/manifest.json",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "artifacts/revalidation/releases/de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269.json",
+          "Type": "bind"
+        }
+      ],
+      "passed": true,
+      "ports": {
+        "8000/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8000"
+          }
+        ]
+      },
+      "project": "codex-llm-recheck",
+      "running": true,
+      "user": "api"
+    },
+    "docker-container-stable": {
+      "container_manifest_sha256": "2747754b155354c3a57bb6f64883efaf81e4bc3280c8a7de5dacf7e61244a35f",
+      "expected_manifest_sha256": "2747754b155354c3a57bb6f64883efaf81e4bc3280c8a7de5dacf7e61244a35f",
+      "id": "6f20e0ffd80b4f228c23935b3a3c4d73c749276b6ab92d21db79018b2f915d86",
+      "image": "student-helpdesk-api-fresh:de72ff7-recheck",
+      "image_id": "sha256:e3689621249b0a4c3482a22a46482c5a5276e718c6e6e578f4ba46fa1f1c1f66",
+      "manifest": "artifacts/revalidation/releases/de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269.json",
+      "manifest_sha256": "2747754b155354c3a57bb6f64883efaf81e4bc3280c8a7de5dacf7e61244a35f",
+      "mounts": [
+        {
+          "Destination": "/release/manifest.json",
+          "Mode": "",
+          "Propagation": "rprivate",
+          "RW": false,
+          "Source": "artifacts/revalidation/releases/de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269.json",
+          "Type": "bind"
+        }
+      ],
+      "passed": true,
+      "ports": {
+        "8000/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "8000"
+          }
+        ]
+      },
+      "project": "codex-llm-recheck",
+      "running": true,
+      "user": "api"
+    },
+    "docker-down": {
+      "duration_s": 0.76,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-docker-down.log",
+      "passed": true
+    },
+    "docker-engine": {
+      "duration_s": 0.72,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-docker-engine.log",
+      "passed": true
+    },
+    "docker-image": {
+      "architecture": "arm64",
+      "id": "sha256:e3689621249b0a4c3482a22a46482c5a5276e718c6e6e578f4ba46fa1f1c1f66",
+      "os": "linux",
+      "passed": true,
+      "revision": "de72ff790f87c5fa942030b7f0a622539a6a47f1",
+      "tag": "student-helpdesk-api-fresh:de72ff7-recheck",
+      "user": "api"
+    },
+    "docker-monitoring": {
+      "duration_s": 0.18,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-docker-monitoring.log",
+      "passed": true
+    },
+    "docker-ollama-lock": {
+      "model": {
+        "capabilities": [
+          "completion",
+          "tools"
+        ],
+        "details": {
+          "context_length": 262144,
+          "embedding_length": 2560,
+          "families": [
+            "qwen3"
+          ],
+          "family": "qwen3",
+          "format": "gguf",
+          "parameter_size": "4.0B",
+          "parent_model": "",
+          "quantization_level": "Q4_K_M"
+        },
+        "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "modified_at": "2026-12-18T15:39:02.502989568+03:00",
+        "name": "qwen3:4b-instruct-2507-q4_K_M",
+        "size": 2497293803
+      },
+      "passed": true,
+      "version": "0.31.2"
+    },
+    "docker-probe-candidate": {
+      "duration_s": 6.48,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-docker-probe-candidate.log",
+      "passed": true
+    },
+    "docker-probe-stable": {
+      "duration_s": 7.04,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-docker-probe-stable.log",
+      "passed": true
+    },
+    "docker-ready-candidate": {
+      "http_status": 200,
+      "ready": true
+    },
+    "docker-ready-rollback": {
+      "http_status": 200,
+      "ready": true
+    },
+    "docker-ready-stable": {
+      "http_status": 200,
+      "ready": true
+    },
+    "docker-reject-tampered-manifest": {
+      "container_id": "f145f373b37d1e03c87da4bfde9e767cf2ccbe1ff641eb82088d84b7a23d4528",
+      "container_status": "exited",
+      "exit_code": 3,
+      "expected_error": "Release manifest SHA-256 mismatch",
+      "passed": true,
+      "reported": true
+    },
+    "docker-reject-tampered-manifest-logs": {
+      "duration_s": 0.04,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-docker-reject-tampered-manifest-logs.log",
+      "passed": true
+    },
+    "docker-reject-tampered-manifest-up": {
+      "duration_s": 0.28,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-docker-reject-tampered-manifest-up.log",
+      "passed": true
+    },
+    "docker-reject-wrong-engine": {
+      "container_id": "dce6e328e07150696d9fc807fba48a45d5400bf1b198f9b6ccb542a406a1bbe7",
+      "container_status": "exited",
+      "exit_code": 3,
+      "expected_error": "RELEASE_OLLAMA_VERSION differs from the release manifest",
+      "passed": true,
+      "reported": true
+    },
+    "docker-reject-wrong-engine-logs": {
+      "duration_s": 0.04,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-docker-reject-wrong-engine-logs.log",
+      "passed": true
+    },
+    "docker-reject-wrong-engine-up": {
+      "duration_s": 0.23,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-docker-reject-wrong-engine-up.log",
+      "passed": true
+    },
+    "docker-release-sequence": {
+      "container_ids": [
+        "6f20e0ffd80b4f228c23935b3a3c4d73c749276b6ab92d21db79018b2f915d86",
+        "8aac0f086f82da5ea8904437913a9b61c5b9bc625d36ebe767fabe01ee0e2c2f",
+        "b8c77323d2c3c5819a8cab7246741206b286d34c98e73d7ce2250a6511c91451"
+      ],
+      "image_ids": [
+        "sha256:e3689621249b0a4c3482a22a46482c5a5276e718c6e6e578f4ba46fa1f1c1f66",
+        "sha256:e3689621249b0a4c3482a22a46482c5a5276e718c6e6e578f4ba46fa1f1c1f66",
+        "sha256:e3689621249b0a4c3482a22a46482c5a5276e718c6e6e578f4ba46fa1f1c1f66"
+      ],
+      "manifest_hashes": [
+        "2747754b155354c3a57bb6f64883efaf81e4bc3280c8a7de5dacf7e61244a35f",
+        "8dca836aac8ae4ce6f0adf8251ae8cc9b0c5a5ea73ebfcecf6453c4fe1e19a6a",
+        "2747754b155354c3a57bb6f64883efaf81e4bc3280c8a7de5dacf7e61244a35f"
+      ],
+      "passed": true
+    },
+    "docker-request-link-candidate": {
+      "expected": 16,
+      "log_requests": 19,
+      "matched": 16,
+      "passed": true,
+      "release_id": "de72ff790f87-d77947c8c15e4d5da6eb0811a74ec0a8"
+    },
+    "docker-request-link-rollback": {
+      "expected": 2,
+      "log_requests": 5,
+      "matched": 2,
+      "passed": true,
+      "release_id": "de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269"
+    },
+    "docker-request-link-stable": {
+      "expected": 16,
+      "log_requests": 19,
+      "matched": 16,
+      "passed": true,
+      "release_id": "de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269"
+    },
+    "docker-requests-candidate": {
+      "duration_s": 0.07,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-docker-requests-candidate.log",
+      "passed": true
+    },
+    "docker-requests-rollback": {
+      "duration_s": 0.04,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-docker-requests-rollback.log",
+      "passed": true
+    },
+    "docker-requests-stable": {
+      "duration_s": 0.07,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-docker-requests-stable.log",
+      "passed": true
+    },
+    "docker-simulated-incident": {
+      "duration_s": 0.13,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-docker-simulated-incident.log",
+      "passed": true
+    },
+    "docker-smoke-candidate": {
+      "duration_s": 0.56,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-docker-smoke-candidate.log",
+      "passed": true
+    },
+    "docker-smoke-rollback": {
+      "duration_s": 0.66,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-docker-smoke-rollback.log",
+      "passed": true
+    },
+    "docker-smoke-stable": {
+      "duration_s": 0.65,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-docker-smoke-stable.log",
+      "passed": true
+    },
+    "docker-tamper-input": {
+      "changed_options": {
+        "num_ctx": 2048,
+        "num_predict": 1,
+        "seed": 42,
+        "temperature": 1
+      },
+      "original_sha256": "8dca836aac8ae4ce6f0adf8251ae8cc9b0c5a5ea73ebfcecf6453c4fe1e19a6a",
+      "passed": true,
+      "release_id": "de72ff790f87-d77947c8c15e4d5da6eb0811a74ec0a8",
+      "tampered_sha256": "5299630cea1ae6e691ceae3eee16b6f8dd2194a2895715f52332807ea8f620c8"
+    },
+    "docker-up-candidate": {
+      "duration_s": 0.82,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-docker-up-candidate.log",
+      "passed": true
+    },
+    "docker-up-rollback": {
+      "duration_s": 0.71,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-docker-up-rollback.log",
+      "passed": true
+    },
+    "docker-up-stable": {
+      "duration_s": 0.18,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-docker-up-stable.log",
+      "passed": true
+    }
+  }
+}

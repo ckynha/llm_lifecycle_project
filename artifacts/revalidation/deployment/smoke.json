@@ -1,0 +1,215 @@
+{
+  "candidate": {
+    "base_url": "http://127.0.0.1:8000",
+    "expected_version": {
+      "git_commit": "de72ff790f87c5fa942030b7f0a622539a6a47f1",
+      "manifest_sha256": "8dca836aac8ae4ce6f0adf8251ae8cc9b0c5a5ea73ebfcecf6453c4fe1e19a6a",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "ollama_version": "0.31.2",
+      "options": {
+        "num_ctx": 2048,
+        "num_predict": 32,
+        "seed": 42,
+        "temperature": 0
+      },
+      "prompt_sha256": "a7737c2235ff16afb1f37e2da3134432beb7aa1e476219aa03c3b688db0288b5",
+      "prompt_uri": "prompts:/student_helpdesk_router/2",
+      "prompt_version": 2,
+      "release_id": "de72ff790f87-d77947c8c15e4d5da6eb0811a74ec0a8",
+      "run_id": "d77947c8c15e4d5da6eb0811a74ec0a8",
+      "service_git_commit": "de72ff790f87c5fa942030b7f0a622539a6a47f1",
+      "variant": "v3"
+    },
+    "health": {
+      "response": {
+        "status": "ok"
+      },
+      "status_code": 200
+    },
+    "invalid_request": {
+      "header_request_id": "806853f2-49f8-48ea-87b9-6e736478a53c",
+      "response": {
+        "error_code": "invalid_request",
+        "request_id": "806853f2-49f8-48ea-87b9-6e736478a53c"
+      },
+      "status_code": 422
+    },
+    "manifest": "artifacts/revalidation/releases/de72ff790f87-d77947c8c15e4d5da6eb0811a74ec0a8.json",
+    "prediction": {
+      "header_request_id": "4970ac14-7a90-4f16-b6d4-85707962306c",
+      "response": {
+        "category": "access",
+        "release_id": "de72ff790f87-d77947c8c15e4d5da6eb0811a74ec0a8",
+        "request_id": "4970ac14-7a90-4f16-b6d4-85707962306c"
+      },
+      "status_code": 200
+    },
+    "result": "PASS",
+    "version": {
+      "response": {
+        "git_commit": "de72ff790f87c5fa942030b7f0a622539a6a47f1",
+        "manifest_sha256": "8dca836aac8ae4ce6f0adf8251ae8cc9b0c5a5ea73ebfcecf6453c4fe1e19a6a",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+        "ollama_version": "0.31.2",
+        "options": {
+          "num_ctx": 2048,
+          "num_predict": 32,
+          "seed": 42,
+          "temperature": 0
+        },
+        "prompt_sha256": "a7737c2235ff16afb1f37e2da3134432beb7aa1e476219aa03c3b688db0288b5",
+        "prompt_uri": "prompts:/student_helpdesk_router/2",
+        "prompt_version": 2,
+        "release_id": "de72ff790f87-d77947c8c15e4d5da6eb0811a74ec0a8",
+        "run_id": "d77947c8c15e4d5da6eb0811a74ec0a8",
+        "service_git_commit": "de72ff790f87c5fa942030b7f0a622539a6a47f1",
+        "variant": "v3"
+      },
+      "status_code": 200
+    }
+  },
+  "rollback": {
+    "base_url": "http://127.0.0.1:8000",
+    "expected_version": {
+      "git_commit": "de72ff790f87c5fa942030b7f0a622539a6a47f1",
+      "manifest_sha256": "2747754b155354c3a57bb6f64883efaf81e4bc3280c8a7de5dacf7e61244a35f",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "ollama_version": "0.31.2",
+      "options": {
+        "num_ctx": 2048,
+        "num_predict": 32,
+        "seed": 42,
+        "temperature": 0
+      },
+      "prompt_sha256": "cf1a165355832c1ce23498bf68f5b81509a9d992655886182a3fea601c5f8bb9",
+      "prompt_uri": "prompts:/student_helpdesk_router/1",
+      "prompt_version": 1,
+      "release_id": "de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269",
+      "run_id": "99149dcced0948c5bdfb60ca8ab0c269",
+      "service_git_commit": "de72ff790f87c5fa942030b7f0a622539a6a47f1",
+      "variant": "v2"
+    },
+    "health": {
+      "response": {
+        "status": "ok"
+      },
+      "status_code": 200
+    },
+    "invalid_request": {
+      "header_request_id": "7c35f24f-316e-4c9b-9daa-8c9eacfd2866",
+      "response": {
+        "error_code": "invalid_request",
+        "request_id": "7c35f24f-316e-4c9b-9daa-8c9eacfd2866"
+      },
+      "status_code": 422
+    },
+    "manifest": "artifacts/revalidation/releases/de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269.json",
+    "prediction": {
+      "header_request_id": "1c89ea21-0c7f-446b-83f7-b5118807d99f",
+      "response": {
+        "category": "access",
+        "release_id": "de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269",
+        "request_id": "1c89ea21-0c7f-446b-83f7-b5118807d99f"
+      },
+      "status_code": 200
+    },
+    "result": "PASS",
+    "version": {
+      "response": {
+        "git_commit": "de72ff790f87c5fa942030b7f0a622539a6a47f1",
+        "manifest_sha256": "2747754b155354c3a57bb6f64883efaf81e4bc3280c8a7de5dacf7e61244a35f",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+        "ollama_version": "0.31.2",
+        "options": {
+          "num_ctx": 2048,
+          "num_predict": 32,
+          "seed": 42,
+          "temperature": 0
+        },
+        "prompt_sha256": "cf1a165355832c1ce23498bf68f5b81509a9d992655886182a3fea601c5f8bb9",
+        "prompt_uri": "prompts:/student_helpdesk_router/1",
+        "prompt_version": 1,
+        "release_id": "de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269",
+        "run_id": "99149dcced0948c5bdfb60ca8ab0c269",
+        "service_git_commit": "de72ff790f87c5fa942030b7f0a622539a6a47f1",
+        "variant": "v2"
+      },
+      "status_code": 200
+    }
+  },
+  "stable": {
+    "base_url": "http://127.0.0.1:8000",
+    "expected_version": {
+      "git_commit": "de72ff790f87c5fa942030b7f0a622539a6a47f1",
+      "manifest_sha256": "2747754b155354c3a57bb6f64883efaf81e4bc3280c8a7de5dacf7e61244a35f",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "ollama_version": "0.31.2",
+      "options": {
+        "num_ctx": 2048,
+        "num_predict": 32,
+        "seed": 42,
+        "temperature": 0
+      },
+      "prompt_sha256": "cf1a165355832c1ce23498bf68f5b81509a9d992655886182a3fea601c5f8bb9",
+      "prompt_uri": "prompts:/student_helpdesk_router/1",
+      "prompt_version": 1,
+      "release_id": "de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269",
+      "run_id": "99149dcced0948c5bdfb60ca8ab0c269",
+      "service_git_commit": "de72ff790f87c5fa942030b7f0a622539a6a47f1",
+      "variant": "v2"
+    },
+    "health": {
+      "response": {
+        "status": "ok"
+      },
+      "status_code": 200
+    },
+    "invalid_request": {
+      "header_request_id": "261d4088-8576-4a5b-ad2e-27f728ae14af",
+      "response": {
+        "error_code": "invalid_request",
+        "request_id": "261d4088-8576-4a5b-ad2e-27f728ae14af"
+      },
+      "status_code": 422
+    },
+    "manifest": "artifacts/revalidation/releases/de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269.json",
+    "prediction": {
+      "header_request_id": "fe041036-c0dc-4e5e-b384-7b207f4eac47",
+      "response": {
+        "category": "access",
+        "release_id": "de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269",
+        "request_id": "fe041036-c0dc-4e5e-b384-7b207f4eac47"
+      },
+      "status_code": 200
+    },
+    "result": "PASS",
+    "version": {
+      "response": {
+        "git_commit": "de72ff790f87c5fa942030b7f0a622539a6a47f1",
+        "manifest_sha256": "2747754b155354c3a57bb6f64883efaf81e4bc3280c8a7de5dacf7e61244a35f",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+        "ollama_version": "0.31.2",
+        "options": {
+          "num_ctx": 2048,
+          "num_predict": 32,
+          "seed": 42,
+          "temperature": 0
+        },
+        "prompt_sha256": "cf1a165355832c1ce23498bf68f5b81509a9d992655886182a3fea601c5f8bb9",
+        "prompt_uri": "prompts:/student_helpdesk_router/1",
+        "prompt_version": 1,
+        "release_id": "de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269",
+        "run_id": "99149dcced0948c5bdfb60ca8ab0c269",
+        "service_git_commit": "de72ff790f87c5fa942030b7f0a622539a6a47f1",
+        "variant": "v2"
+      },
+      "status_code": 200
+    }
+  }
+}

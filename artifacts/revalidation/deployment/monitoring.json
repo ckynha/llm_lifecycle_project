@@ -1,0 +1,41 @@
+{
+  "observed": {
+    "de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269": {
+      "action": "none",
+      "http_4xx": 2,
+      "http_5xx": 0,
+      "p50_ms": 493.849,
+      "p95_ms": 567.639,
+      "requests": 24,
+      "signals": {
+        "latency_regression": false,
+        "technical_failure": false
+      },
+      "timeouts": 0,
+      "valid_predict_requests": 16,
+      "warmed_latency_samples": 15,
+      "window_failures": 0,
+      "window_valid_requests": 16
+    },
+    "de72ff790f87-d77947c8c15e4d5da6eb0811a74ec0a8": {
+      "action": "none",
+      "http_4xx": 1,
+      "http_5xx": 0,
+      "p50_ms": 439.616,
+      "p95_ms": 571.528,
+      "requests": 19,
+      "signals": {
+        "latency_regression": false,
+        "technical_failure": false
+      },
+      "timeouts": 0,
+      "valid_predict_requests": 15,
+      "warmed_latency_samples": 14,
+      "window_failures": 0,
+      "window_valid_requests": 15
+    }
+  },
+  "reference_p95_ms": 567.639,
+  "reference_release": "de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269",
+  "simulated": {}
+}

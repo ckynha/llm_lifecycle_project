@@ -2,7 +2,7 @@
 
 Учебный проект MLOps, путь А. Диспетчер получает от локальной Qwen3 4B одну из четырёх категорий: `access`, `schedule`, `assignments`, `manual_review`. Окончательный маршрут подтверждает человек.
 
-[Репозиторий](https://github.com/ckynha/llm_lifecycle_project) · [Паспорт и результаты](project_passport.md) · [План](PLAN.md) · [Рубрика оценки](eval/rubric.md) · [Архив проверки](artifacts/)
+[Репозиторий](https://github.com/ckynha/llm_lifecycle_project) · [Паспорт и результаты](project_passport.md) · [План](PLAN.md) · [Рубрика оценки](eval/rubric.md) · [Свежая проверка](artifacts/revalidation/) · [Архив проверки](artifacts/)
 
 Историческая проверенная версия — тег [`mlops-submission`](https://github.com/ckynha/llm_lifecycle_project/tree/mlops-submission), коммит `1ce27b30a49662566b81f00c4025b484d947f3a4`. [Успешный GitHub Actions run 50089176171](https://github.com/ckynha/llm_lifecycle_project/actions/runs/50089176171) относится именно к этому коммиту. Сохранённые результаты ранних экспериментов и релизов имеют собственные Git-коммиты и остаются доступными для проверки.
 
@@ -15,6 +15,8 @@
 | v3 (кандидат) | 14/14 · 100% | PASS |
 
 Порог допуска установлен до сравнения: минимум 12 из 14 валидных, обе проверки подмены инструкции и оба отказа при невалидном вводе до вызова модели. Синтетические данные и правила маршрутизации взяты из предыдущей учебной постановки. Код и приведённые прогоны выполнены заново в данном репозитории.
+
+После исправлений на коммите `de72ff790f87c5fa942030b7f0a622539a6a47f1` все результаты оценки повторились в чистом окружении. [Свежие отчёты](artifacts/revalidation/) фиксируют фактические версии и хеши, MLflow, Airflow, контейнерный цикл v2 → v3 → v2, блокировки повреждённого и устаревшего выпуска. На отдельном наборе из 16 обращений результаты v1/v2/v3 составили 13/16, 14/16 и 16/16.
 
 Архитектура: Ollama выполняет inference; pipeline `prepare → evaluate → validate → publish` проверяет промпт и публикует манифест выпуска; MLflow связывает run, trace, показатели и Prompt Registry; Airflow запускает те же команды; FastAPI обслуживает выбранный манифест и пишет структурированный журнал.
 
@@ -113,7 +115,7 @@ export AIRFLOW__CORE__LOAD_EXAMPLES=False
 .venv-airflow/bin/python scripts/airflow_demo.py
 ```
 
-Сценарий выполняет три реальных локальных запуска `dag.test()`: v3 успешно проходит четыре задачи, v1 останавливается на validate, повтор v3 проходит с тем же fingerprint и новым выпуском. Отчёты сохраняются в `.runtime/airflow-results/`; исходные публикации проверяются по SHA-256. Исторический отчёт доступен в [artifacts/airflow](artifacts/airflow/).
+Сценарий выполняет три реальных локальных запуска `dag.test()`: v3 успешно проходит четыре задачи, v1 останавливается на validate, повтор v3 проходит с тем же fingerprint и новым выпуском. Отчёты сохраняются в `.runtime/airflow-results/`, исходные публикации проверяются по SHA-256. [Свежие отчёты](artifacts/revalidation/airflow/) и [исторический архив](artifacts/airflow/) доступны в репозитории.
 
 ## Docker, выпуск и откат
 
@@ -159,7 +161,7 @@ docker compose down
 
 Для архивных выпусков используйте `RELEASE_FILE` и `RELEASE_SHA256` из `artifacts/evaluations/v2/publication.json` или `artifacts/evaluations/v3/publication.json`, а `RELEASE_OLLAMA_VERSION` — из `model.lock.json` того же каталога оценки. Для smoke архивного выпуска передайте `--ollama-version "$RELEASE_OLLAMA_VERSION"`. При переключении версии нужно менять файл манифеста и его ожидаемый хеш вместе.
 
-Исторические реальные smoke-тесты выполнены с образом `student-helpdesk-api-fresh:f90538d`. Результаты всех стадий — [artifacts/deployment/smoke.json](artifacts/deployment/smoke.json) и [quality.json](artifacts/deployment/quality.json).
+В повторной проверке образ `student-helpdesk-api-fresh:de72ff7-recheck` собран без кэша, все три этапа smoke и оба HTTP quality probe прошли. Подмена манифеста привела к отказу запуска. [Свежие результаты контейнерной проверки](artifacts/revalidation/deployment/) и [исторический отчёт](artifacts/deployment/) сохранены.
 
 ## Мониторинг и сценарий ухудшения
 
@@ -192,7 +194,7 @@ source .venv/bin/activate
 bash scripts/ci.sh
 ```
 
-Команда выполняет тесты API, pipeline и мониторинга, проверяет фиктивные PASS/FAIL и блокировку фиктивной публикации, а также сверяет сохранённые реальные отчёты с Git-историей и пересчитывает gate. Тесты адаптера проверяют все четыре допустимые категории ответа Ollama. Для CI достаточно Python и Git: запуск Ollama, MLflow, платный API и GPU не нужны. Настроен [GitHub Actions](.github/workflows/ci.yml) с полной историей checkout. Исторический workflow [50089176171](https://github.com/ckynha/llm_lifecycle_project/actions/runs/50089176171) и [job 154430411558](https://github.com/ckynha/llm_lifecycle_project/actions/runs/50089176171/job/154430411558) успешно завершились на коммите `1ce27b30a49662566b81f00c4025b484d947f3a4`. [Доказательства исторической проверки](artifacts/ci/verification.json) сохраняют исходные результаты и версии.
+Команда выполняет тесты API, pipeline и мониторинга, проверяет фиктивные PASS/FAIL и блокировку фиктивной публикации, а также сверяет сохранённые реальные отчёты с Git-историей и пересчитывает gate. Тесты адаптера проверяют все четыре допустимые категории ответа Ollama. Для CI достаточно Python и Git: запуск Ollama, MLflow, платный API и GPU не нужны. В свежей проверке прошли 67 тестов и сверка текущих реальных отчётов. Намеренные изменения классификатора и промпта в изолированных копиях привели к коду завершения CI 1. Настроен [GitHub Actions](.github/workflows/ci.yml) с полной историей checkout. Исторический workflow [50089176171](https://github.com/ckynha/llm_lifecycle_project/actions/runs/50089176171) и [job 154430411558](https://github.com/ckynha/llm_lifecycle_project/actions/runs/50089176171/job/154430411558) успешно завершились на коммите `1ce27b30a49662566b81f00c4025b484d947f3a4`. [Доказательства проверок](artifacts/ci/verification.json) сохраняют результаты и версии.
 
 ### Обновление реальных доказательств после изменения inference
 
@@ -222,6 +224,28 @@ for VARIANT in v1 v2 v3; do
   for FILE in inputs.json evaluation.json gate.json prompt.txt golden.jsonl thresholds.json model.lock.json; do
     cp ".runtime/runs/$KEY/$FILE" "$TARGET/$FILE" || exit 1
   done
+  python - "$KEY" "$TARGET" <<'PY' || exit 1
+import hashlib
+import json
+import shutil
+import sys
+from pathlib import Path
+
+source = Path(".runtime/runs") / sys.argv[1] / "publication.json"
+target = Path(sys.argv[2]) / "publication.json"
+if source.exists():
+    publication = json.loads(source.read_text())
+    manifest = Path(publication["release_file"])
+    if hashlib.sha256(manifest.read_bytes()).hexdigest() != publication["release_sha256"]:
+        raise ValueError("Release manifest SHA-256 mismatch")
+    portable = Path("artifacts/revalidation/releases") / manifest.name
+    portable.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(manifest, portable)
+    publication["release_file"] = portable.as_posix()
+    target.write_text(json.dumps(publication, indent=2, sort_keys=True) + "\n")
+else:
+    target.unlink(missing_ok=True)
+PY
 done
 bash scripts/ci.sh
 ```

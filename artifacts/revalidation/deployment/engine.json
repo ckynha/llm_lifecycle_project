@@ -1,0 +1,40 @@
+{
+  "compose": "Docker Compose version v5.0.0-desktop.1",
+  "docker_remaining_containers": [],
+  "engine": "29.1.3",
+  "model_download_bytes": 2497293803,
+  "ollama_process": {
+    "models": [
+      {
+        "context_length": 2048,
+        "details": {
+          "families": [
+            "qwen3"
+          ],
+          "family": "qwen3",
+          "format": "gguf",
+          "parameter_size": "4.0B",
+          "parent_model": "",
+          "quantization_level": "Q4_K_M"
+        },
+        "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+        "expires_at": "2026-12-18T15:52:16.038366+03:00",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "name": "qwen3:4b-instruct-2507-q4_K_M",
+        "size": 2865674321,
+        "size_vram": 2865674321
+      }
+    ]
+  },
+  "resources": {
+    "BlockIO": "0B / 0B",
+    "CPUPerc": "0.28%",
+    "Container": "8aac0f086f82da5ea8904437913a9b61c5b9bc625d36ebe767fabe01ee0e2c2f",
+    "ID": "8aac0f086f82",
+    "MemPerc": "0.50%",
+    "MemUsage": "39.1MiB / 7.653GiB",
+    "Name": "codex-llm-recheck-api-1",
+    "NetIO": "21.8kB / 69.7kB",
+    "PIDs": "2"
+  }
+}

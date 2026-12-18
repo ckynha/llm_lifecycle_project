@@ -1,0 +1,11 @@
+{
+  "changed_prompt_sha256": "258c151d63900d461f11d5b615d09de97ff3fcb9b9456a550b5023bddbce03ae",
+  "changed_source": "prompts/v3.txt",
+  "error": "Pipeline failed: Current evaluation snapshots mismatch (changed: prompt.txt)",
+  "gate": "PASS",
+  "original_prompt_sha256": "a7737c2235ff16afb1f37e2da3134432beb7aa1e476219aa03c3b688db0288b5",
+  "passed": true,
+  "publication_created": false,
+  "release_files_preserved": true,
+  "run_id": "d7d1247b41634731a33d6d5763a7aa2a"
+}

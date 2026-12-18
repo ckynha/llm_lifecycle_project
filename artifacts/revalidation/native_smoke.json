@@ -1,0 +1,71 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "expected_version": {
+    "git_commit": "67c658e30eba72d9712ef13acc3bbb46493d2777",
+    "manifest_sha256": "eade6daa9a4817fffc0e6d35bb83d4bc5283da7594a61bfdad7fab6684c2e5d8",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama_version": "0.31.2",
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 32,
+      "seed": 42,
+      "temperature": 0
+    },
+    "prompt_sha256": "a7737c2235ff16afb1f37e2da3134432beb7aa1e476219aa03c3b688db0288b5",
+    "prompt_uri": "prompts:/student_helpdesk_router/2",
+    "prompt_version": 2,
+    "release_id": "67c658e30eba-74b07d04bf9844af94c0c6f766e894f2",
+    "run_id": "74b07d04bf9844af94c0c6f766e894f2",
+    "service_git_commit": "de72ff790f87c5fa942030b7f0a622539a6a47f1",
+    "variant": "v3"
+  },
+  "health": {
+    "response": {
+      "status": "ok"
+    },
+    "status_code": 200
+  },
+  "invalid_request": {
+    "header_request_id": "b14a8a81-a5ee-4787-abc9-39dce3dfb9d3",
+    "response": {
+      "error_code": "invalid_request",
+      "request_id": "b14a8a81-a5ee-4787-abc9-39dce3dfb9d3"
+    },
+    "status_code": 422
+  },
+  "manifest": "artifacts/releases/67c658e30eba-74b07d04bf9844af94c0c6f766e894f2.json",
+  "prediction": {
+    "header_request_id": "477675da-34b6-4bdb-a0ae-caa9340f0220",
+    "response": {
+      "category": "access",
+      "release_id": "67c658e30eba-74b07d04bf9844af94c0c6f766e894f2",
+      "request_id": "477675da-34b6-4bdb-a0ae-caa9340f0220"
+    },
+    "status_code": 200
+  },
+  "result": "PASS",
+  "version": {
+    "response": {
+      "git_commit": "67c658e30eba72d9712ef13acc3bbb46493d2777",
+      "manifest_sha256": "eade6daa9a4817fffc0e6d35bb83d4bc5283da7594a61bfdad7fab6684c2e5d8",
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "ollama_version": "0.31.2",
+      "options": {
+        "num_ctx": 2048,
+        "num_predict": 32,
+        "seed": 42,
+        "temperature": 0
+      },
+      "prompt_sha256": "a7737c2235ff16afb1f37e2da3134432beb7aa1e476219aa03c3b688db0288b5",
+      "prompt_uri": "prompts:/student_helpdesk_router/2",
+      "prompt_version": 2,
+      "release_id": "67c658e30eba-74b07d04bf9844af94c0c6f766e894f2",
+      "run_id": "74b07d04bf9844af94c0c6f766e894f2",
+      "service_git_commit": "de72ff790f87c5fa942030b7f0a622539a6a47f1",
+      "variant": "v3"
+    },
+    "status_code": 200
+  }
+}

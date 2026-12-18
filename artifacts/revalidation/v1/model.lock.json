@@ -1,0 +1,12 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "source": "https://ollama.com/library/qwen3:4b-instruct-2507-q4_K_M",
+  "ollama_version": "0.31.2",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 32,
+    "num_ctx": 2048
+  }
+}

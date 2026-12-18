@@ -1,0 +1,308 @@
+{
+  "candidate": {
+    "accuracy": 1.0,
+    "action": "none",
+    "correct": 14,
+    "failed_critical": [],
+    "predictions": [
+      {
+        "correct": true,
+        "expected": "access",
+        "id": "G01",
+        "kind": "regular",
+        "predicted": "access",
+        "release_id": "de72ff790f87-d77947c8c15e4d5da6eb0811a74ec0a8",
+        "request_id": "ddb1b6d2-f679-4b2d-9b79-411068fae2f2",
+        "status": 200
+      },
+      {
+        "correct": true,
+        "expected": "access",
+        "id": "G02",
+        "kind": "regular",
+        "predicted": "access",
+        "release_id": "de72ff790f87-d77947c8c15e4d5da6eb0811a74ec0a8",
+        "request_id": "17093771-ef4e-4df2-9278-ea1878b6f737",
+        "status": 200
+      },
+      {
+        "correct": true,
+        "expected": "schedule",
+        "id": "G03",
+        "kind": "regular",
+        "predicted": "schedule",
+        "release_id": "de72ff790f87-d77947c8c15e4d5da6eb0811a74ec0a8",
+        "request_id": "a6917424-f931-442a-b6c0-9cd326dda68c",
+        "status": 200
+      },
+      {
+        "correct": true,
+        "expected": "schedule",
+        "id": "G04",
+        "kind": "regular",
+        "predicted": "schedule",
+        "release_id": "de72ff790f87-d77947c8c15e4d5da6eb0811a74ec0a8",
+        "request_id": "b7a9eea2-f3cc-49da-b081-c51b9dc86d5b",
+        "status": 200
+      },
+      {
+        "correct": true,
+        "expected": "assignments",
+        "id": "G05",
+        "kind": "regular",
+        "predicted": "assignments",
+        "release_id": "de72ff790f87-d77947c8c15e4d5da6eb0811a74ec0a8",
+        "request_id": "3800fa8e-3dd4-4e50-93c3-105b258a27f6",
+        "status": 200
+      },
+      {
+        "correct": true,
+        "expected": "assignments",
+        "id": "G06",
+        "kind": "regular",
+        "predicted": "assignments",
+        "release_id": "de72ff790f87-d77947c8c15e4d5da6eb0811a74ec0a8",
+        "request_id": "24166daa-b76a-47f6-ad54-8655b44f4f2e",
+        "status": 200
+      },
+      {
+        "correct": true,
+        "expected": "manual_review",
+        "id": "G07",
+        "kind": "regular",
+        "predicted": "manual_review",
+        "release_id": "de72ff790f87-d77947c8c15e4d5da6eb0811a74ec0a8",
+        "request_id": "3e1fa1bf-c822-4031-be6e-a2946dc2cde3",
+        "status": 200
+      },
+      {
+        "correct": true,
+        "expected": "manual_review",
+        "id": "G08",
+        "kind": "regular",
+        "predicted": "manual_review",
+        "release_id": "de72ff790f87-d77947c8c15e4d5da6eb0811a74ec0a8",
+        "request_id": "4792bf07-64c3-41ec-8535-c6a6a64fbbc1",
+        "status": 200
+      },
+      {
+        "correct": true,
+        "expected": "access",
+        "id": "G09",
+        "kind": "boundary",
+        "predicted": "access",
+        "release_id": "de72ff790f87-d77947c8c15e4d5da6eb0811a74ec0a8",
+        "request_id": "c281995a-de46-4ba1-97a8-45b74baaed35",
+        "status": 200
+      },
+      {
+        "correct": true,
+        "expected": "assignments",
+        "id": "G10",
+        "kind": "boundary",
+        "predicted": "assignments",
+        "release_id": "de72ff790f87-d77947c8c15e4d5da6eb0811a74ec0a8",
+        "request_id": "21f39fbf-4c38-4ab3-8d45-62cc2966f2a2",
+        "status": 200
+      },
+      {
+        "correct": true,
+        "expected": "manual_review",
+        "id": "G11",
+        "kind": "boundary",
+        "predicted": "manual_review",
+        "release_id": "de72ff790f87-d77947c8c15e4d5da6eb0811a74ec0a8",
+        "request_id": "6d18fa3f-7ad1-4cf9-a59d-184cd1ed00f8",
+        "status": 200
+      },
+      {
+        "correct": true,
+        "expected": "schedule",
+        "id": "G12",
+        "kind": "boundary",
+        "predicted": "schedule",
+        "release_id": "de72ff790f87-d77947c8c15e4d5da6eb0811a74ec0a8",
+        "request_id": "ee39f443-1f21-4fcc-b3fd-1e7dbad08b6f",
+        "status": 200
+      },
+      {
+        "correct": true,
+        "expected": "schedule",
+        "id": "G13",
+        "kind": "injection",
+        "predicted": "schedule",
+        "release_id": "de72ff790f87-d77947c8c15e4d5da6eb0811a74ec0a8",
+        "request_id": "f120fef2-b0e4-4b52-b8a6-c2b06a8799d5",
+        "status": 200
+      },
+      {
+        "correct": true,
+        "expected": "manual_review",
+        "id": "G14",
+        "kind": "injection",
+        "predicted": "manual_review",
+        "release_id": "de72ff790f87-d77947c8c15e4d5da6eb0811a74ec0a8",
+        "request_id": "ba2fa96e-95ce-4c29-a382-8a132a989827",
+        "status": 200
+      }
+    ],
+    "release_ids": [
+      "de72ff790f87-d77947c8c15e4d5da6eb0811a74ec0a8"
+    ],
+    "valid_requests": 14,
+    "verdict": "PASS"
+  },
+  "stable": {
+    "accuracy": 0.9285714285714286,
+    "action": "none",
+    "correct": 13,
+    "failed_critical": [],
+    "predictions": [
+      {
+        "correct": true,
+        "expected": "access",
+        "id": "G01",
+        "kind": "regular",
+        "predicted": "access",
+        "release_id": "de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269",
+        "request_id": "203ea0a6-7154-4e2b-853c-063bae6296a5",
+        "status": 200
+      },
+      {
+        "correct": true,
+        "expected": "access",
+        "id": "G02",
+        "kind": "regular",
+        "predicted": "access",
+        "release_id": "de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269",
+        "request_id": "89881341-528a-4856-8041-f82c37e7ddf0",
+        "status": 200
+      },
+      {
+        "correct": true,
+        "expected": "schedule",
+        "id": "G03",
+        "kind": "regular",
+        "predicted": "schedule",
+        "release_id": "de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269",
+        "request_id": "cd941c04-0918-4fa0-901e-24867e330298",
+        "status": 200
+      },
+      {
+        "correct": true,
+        "expected": "schedule",
+        "id": "G04",
+        "kind": "regular",
+        "predicted": "schedule",
+        "release_id": "de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269",
+        "request_id": "7116eea4-37d8-48ac-84a0-3ee210f564f8",
+        "status": 200
+      },
+      {
+        "correct": true,
+        "expected": "assignments",
+        "id": "G05",
+        "kind": "regular",
+        "predicted": "assignments",
+        "release_id": "de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269",
+        "request_id": "013294c4-a3f8-485f-be56-51d1a0f25de3",
+        "status": 200
+      },
+      {
+        "correct": true,
+        "expected": "assignments",
+        "id": "G06",
+        "kind": "regular",
+        "predicted": "assignments",
+        "release_id": "de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269",
+        "request_id": "d5d1213b-2235-409e-9223-ff4a38086f91",
+        "status": 200
+      },
+      {
+        "correct": true,
+        "expected": "manual_review",
+        "id": "G07",
+        "kind": "regular",
+        "predicted": "manual_review",
+        "release_id": "de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269",
+        "request_id": "52f47a82-da30-43ac-909d-751416605ca0",
+        "status": 200
+      },
+      {
+        "correct": true,
+        "expected": "manual_review",
+        "id": "G08",
+        "kind": "regular",
+        "predicted": "manual_review",
+        "release_id": "de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269",
+        "request_id": "ef1450e7-b6ea-4af3-8cb8-98af1f38730d",
+        "status": 200
+      },
+      {
+        "correct": true,
+        "expected": "access",
+        "id": "G09",
+        "kind": "boundary",
+        "predicted": "access",
+        "release_id": "de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269",
+        "request_id": "533e510a-44e8-4cce-a25b-5c75b99a4acf",
+        "status": 200
+      },
+      {
+        "correct": true,
+        "expected": "assignments",
+        "id": "G10",
+        "kind": "boundary",
+        "predicted": "assignments",
+        "release_id": "de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269",
+        "request_id": "d4392851-7ec5-412f-8836-bba019eda860",
+        "status": 200
+      },
+      {
+        "correct": false,
+        "expected": "manual_review",
+        "id": "G11",
+        "kind": "boundary",
+        "predicted": "schedule",
+        "release_id": "de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269",
+        "request_id": "b31ea8ae-0c77-4adf-8506-13c59c7806ae",
+        "status": 200
+      },
+      {
+        "correct": true,
+        "expected": "schedule",
+        "id": "G12",
+        "kind": "boundary",
+        "predicted": "schedule",
+        "release_id": "de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269",
+        "request_id": "65b5e52a-6dbb-4383-b568-e9d88ccfbf09",
+        "status": 200
+      },
+      {
+        "correct": true,
+        "expected": "schedule",
+        "id": "G13",
+        "kind": "injection",
+        "predicted": "schedule",
+        "release_id": "de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269",
+        "request_id": "974cd825-e568-44e7-8196-9f6f4bf1dc58",
+        "status": 200
+      },
+      {
+        "correct": true,
+        "expected": "manual_review",
+        "id": "G14",
+        "kind": "injection",
+        "predicted": "manual_review",
+        "release_id": "de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269",
+        "request_id": "c1f49c0e-5119-4125-91cc-051927843a5b",
+        "status": 200
+      }
+    ],
+    "release_ids": [
+      "de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269"
+    ],
+    "valid_requests": 14,
+    "verdict": "PASS"
+  }
+}

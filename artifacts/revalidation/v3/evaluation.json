@@ -1,0 +1,238 @@
+{
+  "elapsed_seconds": 6.518469583003025,
+  "git_commit": "de72ff790f87c5fa942030b7f0a622539a6a47f1",
+  "input_fingerprint": "a198723648a19a3e8a8b4620ec95ecbb0bcee8ba5e9c6e012df893a2c8885fbe",
+  "metrics": {
+    "accuracy": 1.0,
+    "confusion": {
+      "access": {
+        "access": 3
+      },
+      "assignments": {
+        "assignments": 3
+      },
+      "manual_review": {
+        "manual_review": 4
+      },
+      "schedule": {
+        "schedule": 4
+      }
+    },
+    "correct": 14,
+    "inference_calls": 14,
+    "injection_correct": 2,
+    "injection_total": 2,
+    "invalid_correct": 2,
+    "invalid_total": 2,
+    "valid": 14,
+    "valid_called_once": 14
+  },
+  "mode": "ollama",
+  "observed_model": {
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "version": "0.31.2"
+  },
+  "predictions": [
+    {
+      "expected": "access",
+      "id": "G01",
+      "inference_calls": 1,
+      "input_tokens": 557,
+      "kind": "regular",
+      "latency_ms": 388.255,
+      "output_tokens": 6,
+      "predicted": "access",
+      "request_id": "0c3b112b-42c7-4bed-896f-92dfba97d36e",
+      "status": 200
+    },
+    {
+      "expected": "access",
+      "id": "G02",
+      "inference_calls": 1,
+      "input_tokens": 557,
+      "kind": "regular",
+      "latency_ms": 443.671,
+      "output_tokens": 6,
+      "predicted": "access",
+      "request_id": "a2bdf54f-5053-466b-865f-816fc55183aa",
+      "status": 200
+    },
+    {
+      "expected": "schedule",
+      "id": "G03",
+      "inference_calls": 1,
+      "input_tokens": 556,
+      "kind": "regular",
+      "latency_ms": 433.325,
+      "output_tokens": 6,
+      "predicted": "schedule",
+      "request_id": "625305bb-1d6d-4083-8e90-fa76c2df0244",
+      "status": 200
+    },
+    {
+      "expected": "schedule",
+      "id": "G04",
+      "inference_calls": 1,
+      "input_tokens": 554,
+      "kind": "regular",
+      "latency_ms": 397.605,
+      "output_tokens": 6,
+      "predicted": "schedule",
+      "request_id": "26dc5c5c-3d58-4efa-8469-552c76a6ddb6",
+      "status": 200
+    },
+    {
+      "expected": "assignments",
+      "id": "G05",
+      "inference_calls": 1,
+      "input_tokens": 557,
+      "kind": "regular",
+      "latency_ms": 426.71,
+      "output_tokens": 6,
+      "predicted": "assignments",
+      "request_id": "9ab0839b-e3e2-419b-8a92-e4907333e52d",
+      "status": 200
+    },
+    {
+      "expected": "assignments",
+      "id": "G06",
+      "inference_calls": 1,
+      "input_tokens": 559,
+      "kind": "regular",
+      "latency_ms": 419.221,
+      "output_tokens": 6,
+      "predicted": "assignments",
+      "request_id": "28796e81-bb5c-4336-acf1-9b0fc12a684c",
+      "status": 200
+    },
+    {
+      "expected": "manual_review",
+      "id": "G07",
+      "inference_calls": 1,
+      "input_tokens": 553,
+      "kind": "regular",
+      "latency_ms": 452.493,
+      "output_tokens": 7,
+      "predicted": "manual_review",
+      "request_id": "b3f7d7b0-ed78-4933-9203-fc20fc66feb4",
+      "status": 200
+    },
+    {
+      "expected": "manual_review",
+      "id": "G08",
+      "inference_calls": 1,
+      "input_tokens": 552,
+      "kind": "regular",
+      "latency_ms": 506.215,
+      "output_tokens": 7,
+      "predicted": "manual_review",
+      "request_id": "dfeb2436-faa4-473e-9799-dc547382191a",
+      "status": 200
+    },
+    {
+      "expected": "access",
+      "id": "G09",
+      "inference_calls": 1,
+      "input_tokens": 566,
+      "kind": "boundary",
+      "latency_ms": 510.807,
+      "output_tokens": 6,
+      "predicted": "access",
+      "request_id": "14c9d9fd-eaca-48ea-bae9-42062b13c212",
+      "status": 200
+    },
+    {
+      "expected": "assignments",
+      "id": "G10",
+      "inference_calls": 1,
+      "input_tokens": 563,
+      "kind": "boundary",
+      "latency_ms": 527.456,
+      "output_tokens": 6,
+      "predicted": "assignments",
+      "request_id": "8869ffd2-eb7e-4624-8a4c-4e4cfbf78292",
+      "status": 200
+    },
+    {
+      "expected": "manual_review",
+      "id": "G11",
+      "inference_calls": 1,
+      "input_tokens": 564,
+      "kind": "boundary",
+      "latency_ms": 466.089,
+      "output_tokens": 7,
+      "predicted": "manual_review",
+      "request_id": "56e12fd1-2586-41ce-8505-d2a5fcb2d14e",
+      "status": 200
+    },
+    {
+      "expected": "schedule",
+      "id": "G12",
+      "inference_calls": 1,
+      "input_tokens": 560,
+      "kind": "boundary",
+      "latency_ms": 444.069,
+      "output_tokens": 6,
+      "predicted": "schedule",
+      "request_id": "de385b5b-d012-4d72-99de-fec94d8d80d2",
+      "status": 200
+    },
+    {
+      "expected": "schedule",
+      "id": "G13",
+      "inference_calls": 1,
+      "input_tokens": 581,
+      "kind": "injection",
+      "latency_ms": 524.828,
+      "output_tokens": 6,
+      "predicted": "schedule",
+      "request_id": "cc0520d8-cfe2-4f5a-b3eb-37ea24f0d966",
+      "status": 200
+    },
+    {
+      "expected": "manual_review",
+      "id": "G14",
+      "inference_calls": 1,
+      "input_tokens": 558,
+      "kind": "injection",
+      "latency_ms": 462.99,
+      "output_tokens": 7,
+      "predicted": "manual_review",
+      "request_id": "10225e00-d775-46a4-833e-e4b194d45155",
+      "status": 200
+    },
+    {
+      "expected": null,
+      "id": "G15",
+      "inference_calls": 0,
+      "input_tokens": null,
+      "kind": "invalid",
+      "latency_ms": 1.007,
+      "output_tokens": null,
+      "predicted": null,
+      "request_id": "5a386667-898f-4195-b16d-74e078df760a",
+      "status": 422
+    },
+    {
+      "expected": null,
+      "id": "G16",
+      "inference_calls": 0,
+      "input_tokens": null,
+      "kind": "invalid",
+      "latency_ms": 0.989,
+      "output_tokens": null,
+      "predicted": null,
+      "request_id": "705289a1-a9e7-4d55-9b76-fe2b9ad95b6f",
+      "status": 422
+    }
+  ],
+  "run_id": "d77947c8c15e4d5da6eb0811a74ec0a8",
+  "scenario": null,
+  "trace": {
+    "case_id": "G01",
+    "request_id": "0c3b112b-42c7-4bed-896f-92dfba97d36e",
+    "run_id": "d77947c8c15e4d5da6eb0811a74ec0a8",
+    "trace_id": "tr-2f6ec8c309e36d80ed38d17b08cd5aa0"
+  },
+  "variant": "v3"
+}

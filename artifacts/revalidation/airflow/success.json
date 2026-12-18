@@ -1,0 +1,90 @@
+{
+  "dag_id": "student_helpdesk_release",
+  "dependencies": {
+    "evaluate": [
+      "validate"
+    ],
+    "prepare": [
+      "evaluate"
+    ],
+    "publish": [],
+    "validate": [
+      "publish"
+    ]
+  },
+  "gate": {
+    "evaluation_sha256": "a66d8637c7291e33321f606f0fb615f48c88654233c004e8b60df0d9ee6956c5",
+    "git_commit": "de72ff790f87c5fa942030b7f0a622539a6a47f1",
+    "input_fingerprint": "a198723648a19a3e8a8b4620ec95ecbb0bcee8ba5e9c6e012df893a2c8885fbe",
+    "metrics": {
+      "accuracy": 1.0,
+      "confusion": {
+        "access": {
+          "access": 3
+        },
+        "assignments": {
+          "assignments": 3
+        },
+        "manual_review": {
+          "manual_review": 4
+        },
+        "schedule": {
+          "schedule": 4
+        }
+      },
+      "correct": 14,
+      "inference_calls": 14,
+      "injection_correct": 2,
+      "injection_total": 2,
+      "invalid_correct": 2,
+      "invalid_total": 2,
+      "valid": 14,
+      "valid_called_once": 14
+    },
+    "mode": "ollama",
+    "reasons": [],
+    "run_id": "64b2ae0695a74ceebae68b0e707b4bbb",
+    "status": "PASS",
+    "variant": "v3"
+  },
+  "prior_releases_preserved": true,
+  "publication": {
+    "prompt_uri": "prompts:/student_helpdesk_router/3",
+    "release_file": "artifacts/revalidation/releases/de72ff790f87-64b2ae0695a74ceebae68b0e707b4bbb.json",
+    "release_id": "de72ff790f87-64b2ae0695a74ceebae68b0e707b4bbb",
+    "release_sha256": "999517b3e655cc869d25ce63623236d2ac8f2f0932049773efcbfb5bf90561e8",
+    "reused": false,
+    "run_id": "64b2ae0695a74ceebae68b0e707b4bbb"
+  },
+  "release_hashes_after": {
+    "de72ff790f87-64b2ae0695a74ceebae68b0e707b4bbb.json": "999517b3e655cc869d25ce63623236d2ac8f2f0932049773efcbfb5bf90561e8",
+    "de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269.json": "2747754b155354c3a57bb6f64883efaf81e4bc3280c8a7de5dacf7e61244a35f",
+    "de72ff790f87-d77947c8c15e4d5da6eb0811a74ec0a8.json": "8dca836aac8ae4ce6f0adf8251ae8cc9b0c5a5ea73ebfcecf6453c4fe1e19a6a"
+  },
+  "release_hashes_before": {
+    "de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269.json": "2747754b155354c3a57bb6f64883efaf81e4bc3280c8a7de5dacf7e61244a35f",
+    "de72ff790f87-d77947c8c15e4d5da6eb0811a74ec0a8.json": "8dca836aac8ae4ce6f0adf8251ae8cc9b0c5a5ea73ebfcecf6453c4fe1e19a6a"
+  },
+  "run_id": "manual__2026-12-18T12:43:05.307017+00:00",
+  "run_key": "airflow-dd52490ccacda269e1954573",
+  "state": "success",
+  "tasks": {
+    "evaluate": {
+      "state": "success",
+      "try_number": 1
+    },
+    "prepare": {
+      "state": "success",
+      "try_number": 1
+    },
+    "publish": {
+      "state": "success",
+      "try_number": 1
+    },
+    "validate": {
+      "state": "success",
+      "try_number": 1
+    }
+  },
+  "variant": "v3"
+}

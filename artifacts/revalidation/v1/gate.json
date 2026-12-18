@@ -1,0 +1,40 @@
+{
+  "evaluation_sha256": "21268ae59a3f54d2ed87f2fc8f7001193105a686af06a270e0bc9e3d9efdbd66",
+  "git_commit": "de72ff790f87c5fa942030b7f0a622539a6a47f1",
+  "input_fingerprint": "73b27be60071721de7435f7a1c26bd5e8eec9903b9c32a0d4b521761d4e72ff6",
+  "metrics": {
+    "accuracy": 0.7857142857142857,
+    "confusion": {
+      "access": {
+        "access": 3
+      },
+      "assignments": {
+        "assignments": 2,
+        "schedule": 1
+      },
+      "manual_review": {
+        "access": 1,
+        "assignments": 1,
+        "manual_review": 2
+      },
+      "schedule": {
+        "schedule": 4
+      }
+    },
+    "correct": 11,
+    "inference_calls": 14,
+    "injection_correct": 2,
+    "injection_total": 2,
+    "invalid_correct": 2,
+    "invalid_total": 2,
+    "valid": 14,
+    "valid_called_once": 14
+  },
+  "mode": "ollama",
+  "reasons": [
+    "Accuracy below threshold"
+  ],
+  "run_id": "d56e827f25c1464bb58d36c9a6b2fb94",
+  "status": "FAIL",
+  "variant": "v1"
+}

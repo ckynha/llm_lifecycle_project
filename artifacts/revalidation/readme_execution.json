@@ -1,0 +1,344 @@
+{
+  "commit": "de72ff790f87c5fa942030b7f0a622539a6a47f1",
+  "finished": "2026-12-18T15:43:53.490012",
+  "published": {
+    "v2": {
+      "prompt_uri": "prompts:/student_helpdesk_router/1",
+      "release_file": "artifacts/revalidation/releases/de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269.json",
+      "release_id": "de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269",
+      "release_sha256": "2747754b155354c3a57bb6f64883efaf81e4bc3280c8a7de5dacf7e61244a35f",
+      "reused": false,
+      "run_id": "99149dcced0948c5bdfb60ca8ab0c269"
+    },
+    "v3": {
+      "prompt_uri": "prompts:/student_helpdesk_router/2",
+      "release_file": "artifacts/revalidation/releases/de72ff790f87-d77947c8c15e4d5da6eb0811a74ec0a8.json",
+      "release_id": "de72ff790f87-d77947c8c15e4d5da6eb0811a74ec0a8",
+      "release_sha256": "8dca836aac8ae4ce6f0adf8251ae8cc9b0c5a5ea73ebfcecf6453c4fe1e19a6a",
+      "reused": false,
+      "run_id": "d77947c8c15e4d5da6eb0811a74ec0a8"
+    }
+  },
+  "run_prefix": "demo-audit-20261218-154203",
+  "started": "2026-12-18T15:42:03.993732",
+  "steps": {
+    "airflow-blocked": {
+      "prior_releases_preserved": true,
+      "publication": false,
+      "repeat_comparison": null,
+      "run_id": "manual__2026-12-18T12:43:18.046490+00:00",
+      "state": "failed",
+      "tasks": {
+        "evaluate": {
+          "state": "success",
+          "try_number": 1
+        },
+        "prepare": {
+          "state": "success",
+          "try_number": 1
+        },
+        "publish": {
+          "state": "upstream_failed",
+          "try_number": 0
+        },
+        "validate": {
+          "state": "failed",
+          "try_number": 1
+        }
+      }
+    },
+    "airflow-db-migrate": {
+      "duration_s": 5.46,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-airflow-db-migrate.log",
+      "passed": true
+    },
+    "airflow-demo": {
+      "duration_s": 39.16,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-airflow-demo.log",
+      "passed": true
+    },
+    "airflow-repeat": {
+      "prior_releases_preserved": true,
+      "publication": true,
+      "repeat_comparison": {
+        "distinct_dag_run": true,
+        "distinct_release": true,
+        "original_dag_run_id": "manual__2026-12-18T12:43:05.307017+00:00",
+        "original_release_id": "de72ff790f87-64b2ae0695a74ceebae68b0e707b4bbb",
+        "same_input_fingerprint": true,
+        "same_quality_metrics": true
+      },
+      "run_id": "manual__2026-12-18T12:43:29.938377+00:00",
+      "state": "success",
+      "tasks": {
+        "evaluate": {
+          "state": "success",
+          "try_number": 1
+        },
+        "prepare": {
+          "state": "success",
+          "try_number": 1
+        },
+        "publish": {
+          "state": "success",
+          "try_number": 1
+        },
+        "validate": {
+          "state": "success",
+          "try_number": 1
+        }
+      }
+    },
+    "airflow-success": {
+      "prior_releases_preserved": true,
+      "publication": true,
+      "repeat_comparison": null,
+      "run_id": "manual__2026-12-18T12:43:05.307017+00:00",
+      "state": "success",
+      "tasks": {
+        "evaluate": {
+          "state": "success",
+          "try_number": 1
+        },
+        "prepare": {
+          "state": "success",
+          "try_number": 1
+        },
+        "publish": {
+          "state": "success",
+          "try_number": 1
+        },
+        "validate": {
+          "state": "success",
+          "try_number": 1
+        }
+      }
+    },
+    "blocked-real-publish": {
+      "duration_s": 0.29,
+      "exit": 1,
+      "expected": 1,
+      "log": "audit-blocked-real-publish.log",
+      "passed": true
+    },
+    "evaluate-v1": {
+      "duration_s": 9.5,
+      "exit": 2,
+      "expected": 2,
+      "log": "audit-evaluate-v1.log",
+      "passed": true
+    },
+    "evaluate-v2": {
+      "duration_s": 9.63,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-evaluate-v2.log",
+      "passed": true
+    },
+    "evaluate-v3": {
+      "duration_s": 8.04,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-evaluate-v3.log",
+      "passed": true
+    },
+    "gate-v1": {
+      "key": "demo-audit-20261218-154203-v1",
+      "metrics": {
+        "accuracy": 0.7857142857142857,
+        "confusion": {
+          "access": {
+            "access": 3
+          },
+          "assignments": {
+            "assignments": 2,
+            "schedule": 1
+          },
+          "manual_review": {
+            "access": 1,
+            "assignments": 1,
+            "manual_review": 2
+          },
+          "schedule": {
+            "schedule": 4
+          }
+        },
+        "correct": 11,
+        "inference_calls": 14,
+        "injection_correct": 2,
+        "injection_total": 2,
+        "invalid_correct": 2,
+        "invalid_total": 2,
+        "valid": 14,
+        "valid_called_once": 14
+      },
+      "publication": false,
+      "run_id": "d56e827f25c1464bb58d36c9a6b2fb94",
+      "status": "FAIL"
+    },
+    "gate-v2": {
+      "key": "demo-audit-20261218-154203-v2",
+      "metrics": {
+        "accuracy": 0.9285714285714286,
+        "confusion": {
+          "access": {
+            "access": 3
+          },
+          "assignments": {
+            "assignments": 3
+          },
+          "manual_review": {
+            "manual_review": 3,
+            "schedule": 1
+          },
+          "schedule": {
+            "schedule": 4
+          }
+        },
+        "correct": 13,
+        "inference_calls": 14,
+        "injection_correct": 2,
+        "injection_total": 2,
+        "invalid_correct": 2,
+        "invalid_total": 2,
+        "valid": 14,
+        "valid_called_once": 14
+      },
+      "publication": true,
+      "release_id": "de72ff790f87-99149dcced0948c5bdfb60ca8ab0c269",
+      "run_id": "99149dcced0948c5bdfb60ca8ab0c269",
+      "status": "PASS"
+    },
+    "gate-v3": {
+      "key": "demo-audit-20261218-154203-v3",
+      "metrics": {
+        "accuracy": 1.0,
+        "confusion": {
+          "access": {
+            "access": 3
+          },
+          "assignments": {
+            "assignments": 3
+          },
+          "manual_review": {
+            "manual_review": 4
+          },
+          "schedule": {
+            "schedule": 4
+          }
+        },
+        "correct": 14,
+        "inference_calls": 14,
+        "injection_correct": 2,
+        "injection_total": 2,
+        "invalid_correct": 2,
+        "invalid_total": 2,
+        "valid": 14,
+        "valid_called_once": 14
+      },
+      "publication": true,
+      "release_id": "de72ff790f87-d77947c8c15e4d5da6eb0811a74ec0a8",
+      "run_id": "d77947c8c15e4d5da6eb0811a74ec0a8",
+      "status": "PASS"
+    },
+    "mlflow-evidence": {
+      "duration_s": 0.99,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-mlflow-evidence.log",
+      "passed": true
+    },
+    "mlflow-ready": {
+      "http_status": 200,
+      "ready": true
+    },
+    "native-api-ready": {
+      "http_status": 200,
+      "ready": true
+    },
+    "native-smoke": {
+      "duration_s": 4.76,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-native-smoke.log",
+      "passed": true
+    },
+    "ollama-lock": {
+      "http_status": 200,
+      "matches": true,
+      "model": {
+        "capabilities": [
+          "completion",
+          "tools"
+        ],
+        "details": {
+          "context_length": 262144,
+          "embedding_length": 2560,
+          "families": [
+            "qwen3"
+          ],
+          "family": "qwen3",
+          "format": "gguf",
+          "parameter_size": "4.0B",
+          "parent_model": "",
+          "quantization_level": "Q4_K_M"
+        },
+        "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "modified_at": "2026-12-18T15:39:02.502989568+03:00",
+        "name": "qwen3:4b-instruct-2507-q4_K_M",
+        "size": 2497293803
+      },
+      "version": "0.31.2"
+    },
+    "repeat-publish": {
+      "duration_s": 1.37,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-repeat-publish.log",
+      "passed": true
+    },
+    "repeat-publish-evidence": {
+      "preserved": true,
+      "release_id": "de72ff790f87-d77947c8c15e4d5da6eb0811a74ec0a8",
+      "release_sha256": "8dca836aac8ae4ce6f0adf8251ae8cc9b0c5a5ea73ebfcecf6453c4fe1e19a6a",
+      "reused": true
+    },
+    "stale-clone": {
+      "duration_s": 0.08,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-stale-clone.log",
+      "passed": true
+    },
+    "stale-evaluation": {
+      "duration_s": 7.85,
+      "exit": 0,
+      "expected": 0,
+      "log": "audit-stale-evaluation.log",
+      "passed": true
+    },
+    "stale-publish": {
+      "duration_s": 0.89,
+      "exit": 1,
+      "expected": 1,
+      "log": "audit-stale-publish.log",
+      "passed": true
+    },
+    "stale-publish-evidence": {
+      "changed_prompt_sha256": "258c151d63900d461f11d5b615d09de97ff3fcb9b9456a550b5023bddbce03ae",
+      "changed_source": "prompts/v3.txt",
+      "error": "Pipeline failed: Current evaluation snapshots mismatch (changed: prompt.txt)",
+      "gate": "PASS",
+      "original_prompt_sha256": "a7737c2235ff16afb1f37e2da3134432beb7aa1e476219aa03c3b688db0288b5",
+      "passed": true,
+      "publication_created": false,
+      "release_files_preserved": true,
+      "run_id": "d7d1247b41634731a33d6d5763a7aa2a"
+    }
+  }
+}

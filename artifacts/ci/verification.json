@@ -115,5 +115,83 @@
     "v2": "PASS",
     "v3": "PASS"
   },
+  "recheck": {
+    "clean_environment": {
+      "airflow_install_exit": 0,
+      "airflow_pip_check": true,
+      "fresh_model_pull_exit": 0,
+      "main_install_exit": 0,
+      "main_pip_check": true,
+      "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "ollama_version": "0.31.2",
+      "python": "3.11.15",
+      "separate_clone": true
+    },
+    "docker": {
+      "evidence": "artifacts/revalidation/deployment/execution.json",
+      "exit_code": 0,
+      "image_id": "sha256:e3689621249b0a4c3482a22a46482c5a5276e718c6e6e578f4ba46fa1f1c1f66",
+      "image_tag": "student-helpdesk-api-fresh:de72ff7-recheck",
+      "rollback_confirmed": true,
+      "smoke_passed": 3,
+      "steps_passed": 39,
+      "tampered_manifest_rejected": true,
+      "wrong_expected_engine_rejected": true
+    },
+    "local_ci": {
+      "current_gates": {
+        "v1": "FAIL",
+        "v2": "PASS",
+        "v3": "PASS"
+      },
+      "current_reports_verified": true,
+      "exit_code": 0,
+      "fixtures": {
+        "fail_correct": 0,
+        "pass_correct": 14,
+        "publish_blocked": true
+      },
+      "historical_reports_verified": true,
+      "tests_passed": 67
+    },
+    "real_revalidation": {
+      "archive": "artifacts/revalidation/",
+      "metrics": {
+        "v1": {
+          "correct": 11,
+          "gate": "FAIL",
+          "valid": 14
+        },
+        "v2": {
+          "correct": 13,
+          "gate": "PASS",
+          "valid": 14
+        },
+        "v3": {
+          "correct": 14,
+          "gate": "PASS",
+          "valid": 14
+        }
+      },
+      "same_run_publish_reused": true,
+      "stale_publication_blocked": true
+    },
+    "regressions": {
+      "adapter": {
+        "blocked": true,
+        "exit_code": 1,
+        "tests_failed": 9,
+        "tests_passed": 58
+      },
+      "evidence": "artifacts/revalidation/ci_mutants.json",
+      "prompt": {
+        "blocked": true,
+        "exit_code": 1,
+        "reason": "Current evaluation snapshots mismatch (changed: prompt.txt)",
+        "tests_passed": 67
+      }
+    },
+    "source_commit": "de72ff790f87c5fa942030b7f0a622539a6a47f1"
+  },
   "workflow": ".github/workflows/ci.yml"
 }

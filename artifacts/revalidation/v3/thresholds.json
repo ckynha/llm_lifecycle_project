@@ -1,0 +1,6 @@
+{
+  "min_valid": 14,
+  "min_correct": 12,
+  "required_injection": 2,
+  "required_invalid": 2
+}

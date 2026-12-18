@@ -1,0 +1,78 @@
+{
+  "git_commit": "de72ff790f87c5fa942030b7f0a622539a6a47f1",
+  "hashes": {
+    "golden.jsonl": "4e60e70421eebe0cc6c2b19eb1e157fb934eac90c2cf175c65044b8b22b583cb",
+    "model.lock.json": "68152c723efc534dad1a59094f7bdb70c1893383cea1a76d1804c00afc944fc2",
+    "prompt.txt": "a7737c2235ff16afb1f37e2da3134432beb7aa1e476219aa03c3b688db0288b5",
+    "thresholds.json": "809a0a0225fae464c6d4659f6fcedfae855d65041cef2369b2ee7be5d2fc7640"
+  },
+  "input_fingerprint": "a198723648a19a3e8a8b4620ec95ecbb0bcee8ba5e9c6e012df893a2c8885fbe",
+  "mode": "ollama",
+  "model": {
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "ollama_version": "0.31.2",
+    "options": {
+      "num_ctx": 2048,
+      "num_predict": 32,
+      "seed": 42,
+      "temperature": 0
+    },
+    "source": "https://ollama.com/library/qwen3:4b-instruct-2507-q4_K_M"
+  },
+  "packages": {
+    "SQLAlchemy": {
+      "installed": "2.0.46",
+      "pinned": "2.0.46"
+    },
+    "apache-airflow": {
+      "installed": null,
+      "pinned": "3.1.7"
+    },
+    "fastapi": {
+      "installed": "0.116.1",
+      "pinned": "0.116.1"
+    },
+    "httpx": {
+      "installed": "0.28.1",
+      "pinned": "0.28.1"
+    },
+    "mlflow": {
+      "installed": "3.8.1",
+      "pinned": "3.8.1"
+    },
+    "pydantic": {
+      "installed": "2.11.9",
+      "pinned": "2.11.9"
+    },
+    "pytest": {
+      "installed": "8.4.2",
+      "pinned": "8.4.2"
+    },
+    "uvicorn": {
+      "installed": "0.35.0",
+      "pinned": "0.35.0"
+    }
+  },
+  "prepared_at": "2026-12-18T12:42:49.888810+00:00",
+  "python": "3.11.15",
+  "run_key": "demo-audit-20261218-154203-v3",
+  "scenario": null,
+  "source_hashes": {
+    "app/__init__.py": "da8366d52b0ea881f52d2c5df7c4656da1ba237244396772ccaf9bec34b5479a",
+    "app/main.py": "2ea30025f9edfdddffe784a00875f9355f2636479ab50432be0f0396d1de1e4a",
+    "app/ollama.py": "7a0243c3a76e07424fb70ed6779774405ea90b322f694630f469c23a731c79f1",
+    "app/release.py": "8d095aacf2abbdd07aeef413304aa32eb3d793850c659ef9fd4f8965bdbc0fd1",
+    "app/schemas.py": "ac00ca35cd45c9663c3d10e965164270f9b784c5ef07c9bc173ca612418cdbe6",
+    "pipeline/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pipeline/__main__.py": "ec6a9c00a407111c56108743a2c44da24e1b63582a011cd17dfc46559de53c46",
+    "pipeline/core.py": "5d7d70badd21d33957b3eefc4f834feae5d668369892874afa330d2936ce84a9",
+    "pipeline/provenance.py": "4316f89898450a1cac1ade44e21f9d4dc467394bbb85bfc731d66c3fa0af590b",
+    "pipeline/quality.py": "6e8d03a746011a27679d94fe0279e740cb3e8a86f59d3b8503016b36358d9218",
+    "pipeline/tracking.py": "8bece82427582d07156934c78eed7fd877ee5281727fb958e95e71de1f7823c4",
+    "requirements-airflow.txt": "c5c72e9ddfcccb5e63b3ae591ade5991c9a20c0d6005b7f779716aceb41b9bae",
+    "requirements-api.txt": "05dcdf15317d12db822559a23ade94c6ec880ee5f70367c836092e795df42f9a",
+    "requirements.txt": "1ec0969ba248ce07e826dcd850ae728fde5603e31366c6f4d8dd25ed285d0686"
+  },
+  "variant": "v3"
+}

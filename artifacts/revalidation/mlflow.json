@@ -1,0 +1,216 @@
+{
+  "experiment": "student_helpdesk_router",
+  "experiment_id": "1",
+  "runs": [
+    {
+      "artifacts": [
+        "evaluation.json",
+        "gate.json",
+        "inputs.json"
+      ],
+      "gate": "PASS",
+      "git_commit_tag": "de72ff790f87c5fa942030b7f0a622539a6a47f1",
+      "golden_sha256_tag": "4e60e70421eebe0cc6c2b19eb1e157fb934eac90c2cf175c65044b8b22b583cb",
+      "metrics": {
+        "accuracy": 1.0,
+        "correct": 14.0,
+        "elapsed_seconds": 6.672187167001539,
+        "inference_calls": 14.0,
+        "injection_correct": 2.0,
+        "injection_total": 2.0,
+        "invalid_correct": 2.0,
+        "invalid_total": 2.0,
+        "valid": 14.0,
+        "valid_called_once": 14.0
+      },
+      "params_count": 34,
+      "prompt_uri": null,
+      "request_id": "1de92502-5a2d-428e-8011-c15b4b31e610",
+      "run_id": "d7d1247b41634731a33d6d5763a7aa2a",
+      "run_key": "demo-audit-20261218-154203-stale-publish",
+      "run_status": "FINISHED",
+      "trace_id": "tr-8d2ed01ab7122507b055d207bf953554",
+      "variant": "v3"
+    },
+    {
+      "artifacts": [
+        "evaluation.json",
+        "gate.json",
+        "inputs.json"
+      ],
+      "gate": "PASS",
+      "git_commit_tag": "de72ff790f87c5fa942030b7f0a622539a6a47f1",
+      "golden_sha256_tag": "4e60e70421eebe0cc6c2b19eb1e157fb934eac90c2cf175c65044b8b22b583cb",
+      "metrics": {
+        "accuracy": 1.0,
+        "correct": 14.0,
+        "elapsed_seconds": 7.243326208998042,
+        "inference_calls": 14.0,
+        "injection_correct": 2.0,
+        "injection_total": 2.0,
+        "invalid_correct": 2.0,
+        "invalid_total": 2.0,
+        "valid": 14.0,
+        "valid_called_once": 14.0
+      },
+      "params_count": 34,
+      "prompt_uri": "prompts:/student_helpdesk_router/4",
+      "request_id": "81b74646-8390-4f35-9bcc-69f8cec76f98",
+      "run_id": "af7d21d28c2644679c12ca2ca80c335c",
+      "run_key": "airflow-e47a8a122e3cc6c57f04e8f7",
+      "run_status": "FINISHED",
+      "trace_id": "tr-95399eb87a246b75b3d0cf0124eb2725",
+      "variant": "v3"
+    },
+    {
+      "artifacts": [
+        "evaluation.json",
+        "gate.json",
+        "inputs.json"
+      ],
+      "gate": "FAIL",
+      "git_commit_tag": "de72ff790f87c5fa942030b7f0a622539a6a47f1",
+      "golden_sha256_tag": "4e60e70421eebe0cc6c2b19eb1e157fb934eac90c2cf175c65044b8b22b583cb",
+      "metrics": {
+        "accuracy": 0.7857142857142857,
+        "correct": 11.0,
+        "elapsed_seconds": 7.49722945800022,
+        "inference_calls": 14.0,
+        "injection_correct": 2.0,
+        "injection_total": 2.0,
+        "invalid_correct": 2.0,
+        "invalid_total": 2.0,
+        "valid": 14.0,
+        "valid_called_once": 14.0
+      },
+      "params_count": 34,
+      "prompt_uri": null,
+      "request_id": "6a587cca-ac7b-4e84-aaaa-149866e4c73f",
+      "run_id": "108592e575ae43308ab5f583720da6f4",
+      "run_key": "airflow-80351353115e571c73a304fb",
+      "run_status": "FINISHED",
+      "trace_id": "tr-69975c0f3d4553e6a4087af8133c39ce",
+      "variant": "v1"
+    },
+    {
+      "artifacts": [
+        "evaluation.json",
+        "gate.json",
+        "inputs.json"
+      ],
+      "gate": "PASS",
+      "git_commit_tag": "de72ff790f87c5fa942030b7f0a622539a6a47f1",
+      "golden_sha256_tag": "4e60e70421eebe0cc6c2b19eb1e157fb934eac90c2cf175c65044b8b22b583cb",
+      "metrics": {
+        "accuracy": 1.0,
+        "correct": 14.0,
+        "elapsed_seconds": 6.4610807499993825,
+        "inference_calls": 14.0,
+        "injection_correct": 2.0,
+        "injection_total": 2.0,
+        "invalid_correct": 2.0,
+        "invalid_total": 2.0,
+        "valid": 14.0,
+        "valid_called_once": 14.0
+      },
+      "params_count": 34,
+      "prompt_uri": "prompts:/student_helpdesk_router/3",
+      "request_id": "2e533692-82fa-4e5d-9c24-2978d138cceb",
+      "run_id": "64b2ae0695a74ceebae68b0e707b4bbb",
+      "run_key": "airflow-dd52490ccacda269e1954573",
+      "run_status": "FINISHED",
+      "trace_id": "tr-c8c795c09bbe830e038e37d0a1b60af1",
+      "variant": "v3"
+    },
+    {
+      "artifacts": [
+        "evaluation.json",
+        "gate.json",
+        "inputs.json"
+      ],
+      "gate": "PASS",
+      "git_commit_tag": "de72ff790f87c5fa942030b7f0a622539a6a47f1",
+      "golden_sha256_tag": "4e60e70421eebe0cc6c2b19eb1e157fb934eac90c2cf175c65044b8b22b583cb",
+      "metrics": {
+        "accuracy": 1.0,
+        "correct": 14.0,
+        "elapsed_seconds": 6.518469583003025,
+        "inference_calls": 14.0,
+        "injection_correct": 2.0,
+        "injection_total": 2.0,
+        "invalid_correct": 2.0,
+        "invalid_total": 2.0,
+        "valid": 14.0,
+        "valid_called_once": 14.0
+      },
+      "params_count": 34,
+      "prompt_uri": "prompts:/student_helpdesk_router/2",
+      "request_id": "0c3b112b-42c7-4bed-896f-92dfba97d36e",
+      "run_id": "d77947c8c15e4d5da6eb0811a74ec0a8",
+      "run_key": "demo-audit-20261218-154203-v3",
+      "run_status": "FINISHED",
+      "trace_id": "tr-2f6ec8c309e36d80ed38d17b08cd5aa0",
+      "variant": "v3"
+    },
+    {
+      "artifacts": [
+        "evaluation.json",
+        "gate.json",
+        "inputs.json"
+      ],
+      "gate": "PASS",
+      "git_commit_tag": "de72ff790f87c5fa942030b7f0a622539a6a47f1",
+      "golden_sha256_tag": "4e60e70421eebe0cc6c2b19eb1e157fb934eac90c2cf175c65044b8b22b583cb",
+      "metrics": {
+        "accuracy": 0.9285714285714286,
+        "correct": 13.0,
+        "elapsed_seconds": 8.127425416998449,
+        "inference_calls": 14.0,
+        "injection_correct": 2.0,
+        "injection_total": 2.0,
+        "invalid_correct": 2.0,
+        "invalid_total": 2.0,
+        "valid": 14.0,
+        "valid_called_once": 14.0
+      },
+      "params_count": 34,
+      "prompt_uri": "prompts:/student_helpdesk_router/1",
+      "request_id": "0c786a8d-1e30-4274-8991-a38a67129596",
+      "run_id": "99149dcced0948c5bdfb60ca8ab0c269",
+      "run_key": "demo-audit-20261218-154203-v2",
+      "run_status": "FINISHED",
+      "trace_id": "tr-979443e86ad1b25d1366e543adf39377",
+      "variant": "v2"
+    },
+    {
+      "artifacts": [
+        "evaluation.json",
+        "gate.json",
+        "inputs.json"
+      ],
+      "gate": "FAIL",
+      "git_commit_tag": "de72ff790f87c5fa942030b7f0a622539a6a47f1",
+      "golden_sha256_tag": "4e60e70421eebe0cc6c2b19eb1e157fb934eac90c2cf175c65044b8b22b583cb",
+      "metrics": {
+        "accuracy": 0.7857142857142857,
+        "correct": 11.0,
+        "elapsed_seconds": 8.014109709001787,
+        "inference_calls": 14.0,
+        "injection_correct": 2.0,
+        "injection_total": 2.0,
+        "invalid_correct": 2.0,
+        "invalid_total": 2.0,
+        "valid": 14.0,
+        "valid_called_once": 14.0
+      },
+      "params_count": 34,
+      "prompt_uri": null,
+      "request_id": "bae7f77b-7513-4c9d-a8c7-73c2826ac7e6",
+      "run_id": "d56e827f25c1464bb58d36c9a6b2fb94",
+      "run_key": "demo-audit-20261218-154203-v1",
+      "run_status": "FINISHED",
+      "trace_id": "tr-575a4354d3a1e612d8fdd6adf7144872",
+      "variant": "v1"
+    }
+  ]
+}
